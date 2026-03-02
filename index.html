@@ -20,1489 +20,363 @@
     --danger: #ef4444;
     --radius: 14px;
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Rubik', 'Noto Sans Hebrew', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* ===== ANIMATED BACKGROUND LAYER ===== */
-  .bg-scene {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* Sun orb */
-  .sun {
-    position: absolute;
-    width: 120px; height: 120px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,200,50,0.9) 0%, rgba(245,158,11,0.5) 35%, rgba(245,158,11,0) 70%);
-    box-shadow:
-      0 0 60px 20px rgba(245,158,11,0.25),
-      0 0 120px 60px rgba(245,158,11,0.1),
-      0 0 200px 100px rgba(245,158,11,0.05);
-    animation: sunFloat 20s ease-in-out infinite;
-    top: -20px;
-    right: 10%;
-  }
-
-  .sun::before {
-    content: '';
-    position: absolute;
-    inset: -30px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,220,80,0.15) 0%, transparent 70%);
-    animation: sunPulse 4s ease-in-out infinite;
-  }
-
-  .sun::after {
-    content: '';
-    position: absolute;
-    inset: -80px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 65%);
-    animation: sunPulse 6s ease-in-out infinite reverse;
-  }
-
-  @keyframes sunFloat {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    25% { transform: translate(-40px, 30px) scale(1.05); }
-    50% { transform: translate(-20px, 50px) scale(0.95); }
-    75% { transform: translate(30px, 20px) scale(1.02); }
-  }
-
-  @keyframes sunPulse {
-    0%, 100% { transform: scale(1); opacity: 0.8; }
-    50% { transform: scale(1.2); opacity: 1; }
-  }
-
-  /* Light rays from sun */
-  .sun-rays {
-    position: absolute;
-    top: 20px; right: calc(10% + 30px);
-    width: 60px; height: 60px;
-    animation: sunFloat 20s ease-in-out infinite;
-  }
-
-  .sun-rays .ray {
-    position: absolute;
-    top: 50%; left: 50%;
-    width: 2px;
-    height: 300px;
-    background: linear-gradient(to bottom, rgba(245,158,11,0.15), transparent);
-    transform-origin: top center;
-    animation: rayShimmer 5s ease-in-out infinite;
-  }
-
-  .sun-rays .ray:nth-child(1) { transform: rotate(20deg); animation-delay: 0s; }
-  .sun-rays .ray:nth-child(2) { transform: rotate(55deg); animation-delay: 0.8s; }
-  .sun-rays .ray:nth-child(3) { transform: rotate(90deg); animation-delay: 1.5s; }
-  .sun-rays .ray:nth-child(4) { transform: rotate(125deg); animation-delay: 0.4s; }
-  .sun-rays .ray:nth-child(5) { transform: rotate(160deg); animation-delay: 1.2s; }
-  .sun-rays .ray:nth-child(6) { transform: rotate(-15deg); animation-delay: 2s; }
-
-  @keyframes rayShimmer {
-    0%, 100% { opacity: 0.3; }
-    50% { opacity: 0.8; }
-  }
-
-  /* Floating light orbs */
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(1px);
-  }
-
-  .orb-1 {
-    width: 6px; height: 6px;
-    background: rgba(245,158,11,0.6);
-    top: 20%; left: 15%;
-    animation: orbDrift1 12s ease-in-out infinite;
-    box-shadow: 0 0 12px 4px rgba(245,158,11,0.2);
-  }
-
-  .orb-2 {
-    width: 4px; height: 4px;
-    background: rgba(16,185,129,0.5);
-    top: 55%; left: 80%;
-    animation: orbDrift2 15s ease-in-out infinite;
-    box-shadow: 0 0 10px 3px rgba(16,185,129,0.15);
-  }
-
-  .orb-3 {
-    width: 5px; height: 5px;
-    background: rgba(59,130,246,0.5);
-    top: 70%; left: 25%;
-    animation: orbDrift3 18s ease-in-out infinite;
-    box-shadow: 0 0 10px 3px rgba(59,130,246,0.15);
-  }
-
-  .orb-4 {
-    width: 3px; height: 3px;
-    background: rgba(168,85,247,0.5);
-    top: 35%; left: 65%;
-    animation: orbDrift1 14s ease-in-out infinite reverse;
-    box-shadow: 0 0 8px 3px rgba(168,85,247,0.15);
-  }
-
-  .orb-5 {
-    width: 4px; height: 4px;
-    background: rgba(245,158,11,0.4);
-    top: 85%; left: 50%;
-    animation: orbDrift2 16s ease-in-out infinite reverse;
-    box-shadow: 0 0 10px 3px rgba(245,158,11,0.12);
-  }
-
-  @keyframes orbDrift1 {
-    0%, 100% { transform: translate(0, 0); opacity: 0.5; }
-    25% { transform: translate(60px, -40px); opacity: 1; }
-    50% { transform: translate(20px, -80px); opacity: 0.3; }
-    75% { transform: translate(-30px, -30px); opacity: 0.8; }
-  }
-
-  @keyframes orbDrift2 {
-    0%, 100% { transform: translate(0, 0); opacity: 0.4; }
-    33% { transform: translate(-50px, 30px); opacity: 0.9; }
-    66% { transform: translate(40px, -50px); opacity: 0.3; }
-  }
-
-  @keyframes orbDrift3 {
-    0%, 100% { transform: translate(0, 0); opacity: 0.5; }
-    20% { transform: translate(30px, -60px); opacity: 0.8; }
-    50% { transform: translate(-40px, -20px); opacity: 0.3; }
-    80% { transform: translate(20px, 40px); opacity: 0.7; }
-  }
-
-  /* Stars */
-  .stars-canvas {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-  }
-
-  /* Aurora / horizon glow */
-  .aurora {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 40%;
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      rgba(16,185,129,0.02) 40%,
-      rgba(59,130,246,0.03) 70%,
-      rgba(168,85,247,0.02) 100%
-    );
-    animation: auroraShift 12s ease-in-out infinite;
-  }
-
-  @keyframes auroraShift {
-    0%, 100% {
-      background: linear-gradient(180deg, transparent 0%, rgba(16,185,129,0.02) 40%, rgba(59,130,246,0.03) 70%, rgba(168,85,247,0.02) 100%);
-    }
-    33% {
-      background: linear-gradient(180deg, transparent 0%, rgba(59,130,246,0.03) 40%, rgba(168,85,247,0.02) 70%, rgba(245,158,11,0.02) 100%);
-    }
-    66% {
-      background: linear-gradient(180deg, transparent 0%, rgba(245,158,11,0.02) 40%, rgba(16,185,129,0.03) 70%, rgba(59,130,246,0.02) 100%);
-    }
-  }
-
-  /* Shooting star */
-  .shooting-star {
-    position: absolute;
-    width: 80px; height: 1px;
-    background: linear-gradient(to left, rgba(255,255,255,0.7), transparent);
-    border-radius: 1px;
-    opacity: 0;
-  }
-
-  .shooting-star-1 {
-    top: 15%; left: 30%;
-    transform: rotate(-25deg);
-    animation: shoot 8s ease-in 2s infinite;
-  }
-
-  .shooting-star-2 {
-    top: 40%; left: 60%;
-    transform: rotate(-35deg);
-    animation: shoot 12s ease-in 6s infinite;
-  }
-
-  .shooting-star-3 {
-    top: 25%; left: 75%;
-    transform: rotate(-20deg);
-    animation: shoot 15s ease-in 10s infinite;
-  }
-
-  @keyframes shoot {
-    0% { opacity: 0; transform: rotate(-25deg) translateX(0); }
-    2% { opacity: 1; }
-    5% { opacity: 0; transform: rotate(-25deg) translateX(-200px); }
-    100% { opacity: 0; }
-  }
-
-  /* Subtle grid lines */
-  .grid-overlay {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
-    background-size: 80px 80px;
-    animation: gridPan 60s linear infinite;
-  }
-
-  @keyframes gridPan {
-    0% { transform: translate(0, 0); }
-    100% { transform: translate(80px, 80px); }
-  }
-
-  .app {
-    position: relative; z-index: 1;
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 32px 20px 60px;
-  }
-
-  .header {
-    text-align: center;
-    margin-bottom: 40px;
-    animation: fadeDown 0.6s ease-out;
-  }
-
-  .header .icon {
-    font-size: 48px; margin-bottom: 12px;
-    filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.4));
-  }
-
-  .header h1 {
-    font-size: 28px; font-weight: 700;
-    background: linear-gradient(135deg, var(--accent), #fbbf24);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .header p { color: var(--text-dim); font-size: 14px; margin-top: 6px; font-weight: 300; }
-
-  .input-card {
-    background: rgba(17, 24, 39, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 28px; margin-bottom: 24px;
-    position: relative; overflow: hidden;
-    animation: fadeUp 0.5s ease-out 0.1s both;
-  }
-
-  .input-card::before {
-    content: '';
-    position: absolute; top: 0; right: 0; left: 0; height: 3px;
-    background: linear-gradient(90deg, var(--accent), #fbbf24, var(--accent2));
-  }
-
-  .input-group { display: flex; gap: 12px; align-items: flex-end; }
-  .field { flex: 1; }
-
-  .field label {
-    display: block; font-size: 13px; font-weight: 500;
-    color: var(--text-dim); margin-bottom: 8px;
-  }
-
-  .field input {
-    width: 100%; padding: 14px 16px;
-    background: var(--bg);
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    color: var(--text);
-    font-family: inherit; font-size: 18px; font-weight: 600;
-    direction: ltr; text-align: right;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-
-  .field input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-glow);
-  }
-
-  .field input::placeholder { color: #334155; font-weight: 400; }
-
-  .btn-add {
-    padding: 14px 28px;
-    background: linear-gradient(135deg, var(--accent), #d97706);
-    border: none; border-radius: 10px;
-    color: #0a0e1a; font-family: inherit;
-    font-size: 15px; font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.2s;
-    white-space: nowrap;
-  }
-
-  .btn-add:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(245, 158, 11, 0.3); }
-  .btn-add:active { transform: translateY(0); }
-
-  .preview {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 12px; margin-top: 20px;
-    opacity: 0; transform: translateY(8px);
-    transition: opacity 0.3s, transform 0.3s;
-  }
-
-  .preview.visible { opacity: 1; transform: translateY(0); }
-
-  .preview-item {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 10px; padding: 14px;
-    text-align: center;
-  }
-
-  .preview-item .label { font-size: 11px; color: var(--text-dim); margin-bottom: 6px; }
-  .preview-item .value { font-size: 20px; font-weight: 700; direction: ltr; font-variant-numeric: tabular-nums; }
-  .preview-item .unit { font-size: 11px; color: var(--text-dim); margin-right: 2px; }
-  .preview-item:nth-child(1) .value { color: var(--accent); }
-  .preview-item:nth-child(2) .value { color: var(--accent2); }
-  .preview-item:nth-child(3) .value { color: var(--accent3); }
-
-  .entries-section { animation: fadeUp 0.5s ease-out 0.2s both; }
-
-  .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-  .section-header h2 { font-size: 16px; font-weight: 600; }
-
-  .entry-count {
-    background: var(--surface2); padding: 4px 12px;
-    border-radius: 20px; font-size: 12px; color: var(--text-dim);
-  }
-
-  .entries-table {
-    background: rgba(17, 24, 39, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-
-  .table-header {
-    display: grid;
-    grid-template-columns: 36px 1fr 86px 86px 100px 56px 36px;
-    padding: 12px 16px;
-    background: var(--surface2);
-    border-bottom: 1px solid var(--border);
-    font-size: 11px; font-weight: 600;
-    color: var(--text-dim);
-    text-transform: uppercase; letter-spacing: 0.5px;
-    align-items: center;
-  }
-
-  #entriesBody {
-    max-height: 520px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(245,158,11,0.3) transparent;
-  }
-
-  #entriesBody::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  #entriesBody::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  #entriesBody::-webkit-scrollbar-thumb {
-    background: rgba(245,158,11,0.25);
-    border-radius: 3px;
-  }
-
-  #entriesBody::-webkit-scrollbar-thumb:hover {
-    background: rgba(245,158,11,0.4);
-  }
-
-  .entry-row {
-    display: grid;
-    grid-template-columns: 36px 1fr 86px 86px 100px 56px 36px;
-    padding: 12px 16px;
-    border-bottom: 1px solid rgba(30, 45, 74, 0.5);
-    align-items: center; font-size: 14px;
-    transition: background 0.15s;
-    animation: slideIn 0.3s ease-out;
-  }
-
-  .entry-row:last-child { border-bottom: none; }
-  .entry-row:hover { background: rgba(245, 158, 11, 0.03); cursor: pointer; }
-
-  .entry-row.highlighted {
-    background: rgba(245, 158, 11, 0.08);
-    box-shadow: inset 3px 0 0 var(--accent);
-    transition: background 0.3s;
-  }
-
-  .treemap-box { cursor: pointer; }
-
-  .treemap-box.highlighted {
-    box-shadow: 0 0 0 3px #fff, 0 0 24px 4px rgba(255,255,255,0.25);
-    transform: scale(1.06);
-    z-index: 10;
-    filter: brightness(1.2);
-  }
-  .entry-row .num { color: var(--text-dim); font-size: 12px; font-weight: 500; }
-
-  .entry-row .val {
-    font-weight: 600; direction: ltr;
-    text-align: right; font-variant-numeric: tabular-nums;
-  }
-
-  .entry-row .val.dc { color: var(--accent); }
-  .entry-row .val.ac { color: var(--accent2); }
-  .entry-row .val.energy { color: var(--accent3); }
-
-  .area-cell { display: flex; flex-direction: column; gap: 5px; }
-
-  .area-cell .area-value {
-    font-weight: 600; font-size: 14px;
-    font-variant-numeric: tabular-nums;
-    direction: ltr; text-align: right;
-  }
-
-  .area-bar-track {
-    width: 100%; height: 6px;
-    background: rgba(255,255,255,0.05);
-    border-radius: 3px; overflow: hidden;
-  }
-
-  .area-bar-fill {
-    height: 100%; border-radius: 3px;
-    transition: width 0.5s ease-out;
-  }
-
-  .change-badge {
-    font-size: 11px; font-weight: 600;
-    padding: 2px 7px; border-radius: 6px;
-    direction: ltr; text-align: center; white-space: nowrap;
-  }
-
-  .change-badge.up { color: #34d399; background: rgba(52, 211, 153, 0.12); }
-  .change-badge.down { color: #f87171; background: rgba(248, 113, 113, 0.12); }
-  .change-badge.first { color: var(--text-dim); background: rgba(255,255,255,0.05); font-size: 10px; }
-
-  .btn-delete {
-    background: none; border: none; color: var(--text-dim);
-    cursor: pointer; font-size: 16px; padding: 4px;
-    border-radius: 6px;
-    transition: color 0.15s, background 0.15s;
-    display: flex; align-items: center; justify-content: center;
-  }
-
-  .btn-delete:hover { color: var(--danger); background: rgba(239, 68, 68, 0.1); }
-
-  .sum-row {
-    display: grid;
-    grid-template-columns: 36px 1fr 86px 86px 100px 56px 36px;
-    padding: 16px;
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.06), rgba(16, 185, 129, 0.04));
-    border-top: 2px solid var(--border);
-    font-weight: 700; font-size: 15px;
-    align-items: center;
-  }
-
-  .sum-row .label-sum { font-size: 13px; color: var(--accent); }
-  .sum-row .val { direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
-
-  .empty-state { text-align: center; padding: 48px 20px; color: var(--text-dim); }
-  .empty-state .empty-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.5; }
-  .empty-state p { font-size: 14px; font-weight: 300; }
-
-  .btn-clear {
-    background: none;
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    color: var(--danger); padding: 8px 18px;
-    border-radius: 8px; font-family: inherit;
-    font-size: 12px; font-weight: 500; cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
-  }
-
-  .btn-clear:hover { background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.5); }
-
-  /* ===== TREEMAP ===== */
-  .viz-section { margin-top: 28px; animation: fadeUp 0.5s ease-out 0.3s both; }
-  .viz-section h2 { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
-
-  .treemap-container {
-    background: rgba(17, 24, 39, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-  }
-
-  .treemap {
-    width: 100%; position: relative;
-    border-radius: 8px; overflow: hidden;
-  }
-
-  .treemap-box {
-    position: absolute;
-    border-radius: 6px;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    padding: 6px; cursor: default;
-    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
-    overflow: hidden;
-    animation: boxPop 0.4s ease-out both;
-  }
-
-  .treemap-box:hover {
-    transform: scale(1.04);
-    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-    z-index: 5;
-    filter: brightness(1.15);
-  }
-
-  .treemap-box .box-num { font-size: 11px; font-weight: 700; opacity: 0.7; }
-  .treemap-box .box-area { font-size: 18px; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,0.3); }
-  .treemap-box .box-unit { font-size: 10px; opacity: 0.7; margin-top: 1px; }
-  .treemap-box .box-detail { font-size: 10px; opacity: 0.6; margin-top: 3px; }
-
-  .treemap-box.small-box .box-area { font-size: 12px; }
-  .treemap-box.small-box .box-unit,
-  .treemap-box.small-box .box-detail { display: none; }
-  .treemap-box.tiny-box .box-area { font-size: 10px; }
-  .treemap-box.tiny-box .box-num,
-  .treemap-box.tiny-box .box-unit,
-  .treemap-box.tiny-box .box-detail { display: none; }
-
-  .treemap-legend {
-    display: flex; flex-wrap: wrap; gap: 12px;
-    margin-top: 14px; padding-top: 14px;
-    border-top: 1px solid var(--border);
-  }
-
-  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); }
-  .legend-swatch { width: 14px; height: 14px; border-radius: 4px; }
-  .legend-val { font-weight: 600; color: var(--text); direction: ltr; }
-
-  /* ===== LOGIN SCREEN ===== */
-  .login-overlay {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.5s, transform 0.5s;
-  }
-
-  .login-overlay.fade-out {
-    opacity: 0;
-    transform: scale(1.05);
-    pointer-events: none;
-  }
-
-  .login-card {
-    background: rgba(17, 24, 39, 0.9);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 48px 40px;
-    width: 380px;
-    max-width: 90vw;
-    position: relative;
-    overflow: hidden;
-    animation: loginAppear 0.7s ease-out;
-    box-shadow: 0 24px 80px rgba(0,0,0,0.5), 0 0 120px rgba(245,158,11,0.06);
-  }
-
-  .login-card::before {
-    content: '';
-    position: absolute;
-    top: 0; right: 0; left: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--accent), #fbbf24, var(--accent2));
-  }
-
-  @keyframes loginAppear {
-    from { opacity: 0; transform: translateY(30px) scale(0.95); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  .login-card .login-icon {
-    text-align: center;
-    font-size: 56px;
-    margin-bottom: 16px;
-    filter: drop-shadow(0 0 20px rgba(245,158,11,0.4));
-    animation: loginSunSpin 10s linear infinite;
-  }
-
-  @keyframes loginSunSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  .login-card h2 {
-    text-align: center;
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 6px;
-    background: linear-gradient(135deg, var(--accent), #fbbf24);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .login-card .login-sub {
-    text-align: center;
-    font-size: 13px;
-    color: var(--text-dim);
-    margin-bottom: 32px;
-    font-weight: 300;
-  }
-
-  .login-field {
-    margin-bottom: 18px;
-  }
-
-  .login-field label {
-    display: block;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-dim);
-    margin-bottom: 8px;
-  }
-
-  .login-field input {
-    width: 100%;
-    padding: 14px 16px;
-    background: var(--bg);
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 500;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-
-  .login-field input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-glow);
-  }
-
-  .login-field input::placeholder {
-    color: #334155;
-    font-weight: 400;
-  }
-
-  .btn-login {
-    width: 100%;
-    padding: 15px;
-    background: linear-gradient(135deg, var(--accent), #d97706);
-    border: none;
-    border-radius: 10px;
-    color: #0a0e1a;
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.2s;
-    margin-top: 8px;
-  }
-
-  .btn-login:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 24px rgba(245,158,11,0.3);
-  }
-
-  .btn-login:active { transform: translateY(0); }
-
-  .login-error {
-    text-align: center;
-    color: var(--danger);
-    font-size: 13px;
-    font-weight: 500;
-    margin-top: 14px;
-    min-height: 20px;
-    transition: opacity 0.3s;
-  }
-
-  .login-error.visible {
-    animation: errorShake 0.4s ease-out;
-  }
-
-  @keyframes errorShake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-8px); }
-    40% { transform: translateX(8px); }
-    60% { transform: translateX(-5px); }
-    80% { transform: translateX(5px); }
-  }
-
-  /* Lock icon on login field */
-  .login-field.password-field {
-    position: relative;
-  }
-
-  .login-field.password-field .toggle-pass {
-    position: absolute;
-    left: 12px;
-    top: 38px;
-    background: none;
-    border: none;
-    color: var(--text-dim);
-    cursor: pointer;
-    font-size: 16px;
-    padding: 4px;
-    transition: color 0.2s;
-  }
-
-  .login-field.password-field .toggle-pass:hover {
-    color: var(--accent);
-  }
-
-  /* Welcome message after login */
-  .welcome-toast {
-    position: fixed;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-60px);
-    background: rgba(16,185,129,0.15);
-    border: 1px solid rgba(16,185,129,0.3);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: 12px 28px;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #34d399;
-    z-index: 200;
-    opacity: 0;
-    transition: transform 0.5s ease-out, opacity 0.5s;
-    pointer-events: none;
-  }
-
-  .welcome-toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  /* ===== PRESETS ===== */
-  .presets-section {
-    margin-bottom: 24px;
-    animation: fadeUp 0.5s ease-out 0.15s both;
-  }
-
-  .presets-bar {
-    background: rgba(17, 24, 39, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px 20px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .presets-label {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-dim);
-    white-space: nowrap;
-  }
-
-  .presets-buttons {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .btn-preset {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(168,85,247,0.1));
-    border: 1px solid rgba(99,102,241,0.3);
-    border-radius: 10px;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .btn-preset:hover {
-    background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(168,85,247,0.2));
-    border-color: rgba(99,102,241,0.5);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 20px rgba(99,102,241,0.15);
-  }
-
-  .btn-preset:active { transform: translateY(0); }
-
-  .btn-preset .preset-icon {
-    font-size: 16px;
-  }
-
-  .btn-preset .preset-name {
-    font-weight: 600;
-  }
-
-  .btn-preset .preset-count {
-    font-size: 11px;
-    color: var(--text-dim);
-    background: rgba(255,255,255,0.06);
-    padding: 2px 8px;
-    border-radius: 6px;
-  }
-
-  .btn-preset.loading {
-    pointer-events: none;
-    opacity: 0.7;
-  }
-
-  .btn-preset.loaded {
-    background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.1));
-    border-color: rgba(16,185,129,0.4);
-  }
-
-  .btn-preset.loaded .preset-icon::after {
-    content: ' ✓';
-    color: #34d399;
-  }
-
+  body { font-family: 'Rubik', 'Noto Sans Hebrew', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
   .hidden { display: none !important; }
 
-  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes slideIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
-  @keyframes boxPop { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+  /* BG */
+  .bg-scene { position: fixed; top:0;left:0;right:0;bottom:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .sun { position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,50,0.9) 0%,rgba(245,158,11,0.5) 35%,rgba(245,158,11,0) 70%);box-shadow:0 0 60px 20px rgba(245,158,11,0.25),0 0 120px 60px rgba(245,158,11,0.1);animation:sunFloat 20s ease-in-out infinite;top:-20px;right:10%; }
+  .sun::before { content:'';position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,220,80,0.15) 0%,transparent 70%);animation:sunPulse 4s ease-in-out infinite; }
+  @keyframes sunFloat { 0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(-40px,30px) scale(1.05)}50%{transform:translate(-20px,50px) scale(0.95)}75%{transform:translate(30px,20px) scale(1.02)} }
+  @keyframes sunPulse { 0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.2);opacity:1} }
+  .sun-rays { position:absolute;top:20px;right:calc(10% + 30px);width:60px;height:60px;animation:sunFloat 20s ease-in-out infinite; }
+  .sun-rays .ray { position:absolute;top:50%;left:50%;width:2px;height:300px;background:linear-gradient(to bottom,rgba(245,158,11,0.15),transparent);transform-origin:top center;animation:rayShimmer 5s ease-in-out infinite; }
+  .sun-rays .ray:nth-child(1){transform:rotate(20deg)}.sun-rays .ray:nth-child(2){transform:rotate(55deg);animation-delay:.8s}.sun-rays .ray:nth-child(3){transform:rotate(90deg);animation-delay:1.5s}.sun-rays .ray:nth-child(4){transform:rotate(125deg);animation-delay:.4s}.sun-rays .ray:nth-child(5){transform:rotate(160deg);animation-delay:1.2s}.sun-rays .ray:nth-child(6){transform:rotate(-15deg);animation-delay:2s}
+  @keyframes rayShimmer { 0%,100%{opacity:.3}50%{opacity:.8} }
+  .orb{position:absolute;border-radius:50%;filter:blur(1px)}.orb-1{width:6px;height:6px;background:rgba(245,158,11,0.6);top:20%;left:15%;animation:od1 12s ease-in-out infinite;box-shadow:0 0 12px 4px rgba(245,158,11,0.2)}.orb-2{width:4px;height:4px;background:rgba(16,185,129,0.5);top:55%;left:80%;animation:od2 15s ease-in-out infinite}.orb-3{width:5px;height:5px;background:rgba(59,130,246,0.5);top:70%;left:25%;animation:od3 18s ease-in-out infinite}.orb-4{width:3px;height:3px;background:rgba(168,85,247,0.5);top:35%;left:65%;animation:od1 14s ease-in-out infinite reverse}.orb-5{width:4px;height:4px;background:rgba(245,158,11,0.4);top:85%;left:50%;animation:od2 16s ease-in-out infinite reverse}
+  @keyframes od1{0%,100%{transform:translate(0,0);opacity:.5}25%{transform:translate(60px,-40px);opacity:1}50%{transform:translate(20px,-80px);opacity:.3}75%{transform:translate(-30px,-30px);opacity:.8}}
+  @keyframes od2{0%,100%{transform:translate(0,0);opacity:.4}33%{transform:translate(-50px,30px);opacity:.9}66%{transform:translate(40px,-50px);opacity:.3}}
+  @keyframes od3{0%,100%{transform:translate(0,0);opacity:.5}20%{transform:translate(30px,-60px);opacity:.8}50%{transform:translate(-40px,-20px);opacity:.3}80%{transform:translate(20px,40px);opacity:.7}}
+  .stars-canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+  .aurora{position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(180deg,transparent 0%,rgba(16,185,129,0.02) 40%,rgba(59,130,246,0.03) 70%,rgba(168,85,247,0.02) 100%);animation:auroraShift 12s ease-in-out infinite}
+  @keyframes auroraShift{0%,100%{background:linear-gradient(180deg,transparent 0%,rgba(16,185,129,0.02) 40%,rgba(59,130,246,0.03) 70%,rgba(168,85,247,0.02) 100%)}33%{background:linear-gradient(180deg,transparent 0%,rgba(59,130,246,0.03) 40%,rgba(168,85,247,0.02) 70%,rgba(245,158,11,0.02) 100%)}66%{background:linear-gradient(180deg,transparent 0%,rgba(245,158,11,0.02) 40%,rgba(16,185,129,0.03) 70%,rgba(59,130,246,0.02) 100%)}}
+  .shooting-star{position:absolute;width:80px;height:1px;background:linear-gradient(to left,rgba(255,255,255,0.7),transparent);border-radius:1px;opacity:0}.shooting-star-1{top:15%;left:30%;transform:rotate(-25deg);animation:shoot 8s ease-in 2s infinite}.shooting-star-2{top:40%;left:60%;transform:rotate(-35deg);animation:shoot 12s ease-in 6s infinite}.shooting-star-3{top:25%;left:75%;transform:rotate(-20deg);animation:shoot 15s ease-in 10s infinite}
+  @keyframes shoot{0%{opacity:0;transform:rotate(-25deg) translateX(0)}2%{opacity:1}5%{opacity:0;transform:rotate(-25deg) translateX(-200px)}100%{opacity:0}}
+  .grid-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(rgba(255,255,255,0.01) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.01) 1px,transparent 1px);background-size:80px 80px;animation:gridPan 60s linear infinite}
+  @keyframes gridPan{0%{transform:translate(0,0)}100%{transform:translate(80px,80px)}}
 
-  @media (max-width: 640px) {
-    .header h1 { font-size: 22px; }
-    .input-group { flex-direction: column; }
-    .btn-add { width: 100%; text-align: center; }
-    .preview { grid-template-columns: 1fr; }
-    .table-header, .entry-row, .sum-row {
-      grid-template-columns: 28px 1fr 60px 60px 76px 44px 28px;
-      font-size: 11px; padding: 10px 10px;
-    }
-    .table-header { font-size: 9px; }
-  }
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes slideIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes boxPop{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+  @keyframes errorShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+  /* LOGIN */
+  .login-overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;justify-content:center;transition:opacity .5s,transform .5s}
+  .login-overlay.fade-out{opacity:0;transform:scale(1.05);pointer-events:none}
+  .login-card{background:rgba(17,24,39,0.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:20px;padding:48px 40px;width:380px;max-width:90vw;position:relative;overflow:hidden;animation:loginAppear .7s ease-out;box-shadow:0 24px 80px rgba(0,0,0,0.5)}
+  .login-card::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),#fbbf24,var(--accent2))}
+  @keyframes loginAppear{from{opacity:0;transform:translateY(30px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .login-card .login-icon{text-align:center;font-size:56px;margin-bottom:16px;filter:drop-shadow(0 0 20px rgba(245,158,11,0.4));animation:loginSpin 10s linear infinite}
+  @keyframes loginSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .login-card h2{text-align:center;font-size:22px;font-weight:700;margin-bottom:6px;background:linear-gradient(135deg,var(--accent),#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .login-card .login-sub{text-align:center;font-size:13px;color:var(--text-dim);margin-bottom:32px;font-weight:300}
+  .login-field{margin-bottom:18px}.login-field label{display:block;font-size:13px;font-weight:500;color:var(--text-dim);margin-bottom:8px}
+  .login-field input{width:100%;padding:14px 16px;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:16px;font-weight:500;outline:none;transition:border-color .2s,box-shadow .2s}
+  .login-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+  .login-field input::placeholder{color:#334155;font-weight:400}
+  .btn-login{width:100%;padding:15px;background:linear-gradient(135deg,var(--accent),#d97706);border:none;border-radius:10px;color:#0a0e1a;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .2s;margin-top:8px}
+  .btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(245,158,11,0.3)}
+  .login-error{text-align:center;color:var(--danger);font-size:13px;font-weight:500;margin-top:14px;min-height:20px}.login-error.visible{animation:errorShake .4s ease-out}
+  .login-field.password-field{position:relative}.login-field.password-field .toggle-pass{position:absolute;left:12px;top:38px;background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:16px;padding:4px;transition:color .2s}.login-field.password-field .toggle-pass:hover{color:var(--accent)}
+  .welcome-toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-60px);background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 28px;border-radius:12px;font-size:14px;font-weight:600;color:#34d399;z-index:200;opacity:0;transition:transform .5s ease-out,opacity .5s;pointer-events:none}
+  .welcome-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* PROJECT HUB */
+  .project-hub{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 20px 60px}
+  .hub-header{text-align:center;margin-bottom:40px;animation:fadeDown .6s ease-out}
+  .hub-header .icon{font-size:48px;margin-bottom:12px;filter:drop-shadow(0 0 20px rgba(245,158,11,0.4))}
+  .hub-header h1{font-size:26px;font-weight:700;background:linear-gradient(135deg,var(--accent),#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hub-header p{color:var(--text-dim);font-size:14px;margin-top:6px;font-weight:300}
+  .hub-section-title{font-size:16px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .new-project-card{background:rgba(17,24,39,0.85);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:28px;position:relative;overflow:hidden;animation:fadeUp .5s ease-out .1s both}
+  .new-project-card::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent2),#34d399,var(--accent3))}
+  .new-project-input-row{display:flex;gap:12px;align-items:flex-end}
+  .new-project-field{flex:1}.new-project-field label{display:block;font-size:13px;font-weight:500;color:var(--text-dim);margin-bottom:8px}
+  .new-project-field input{width:100%;padding:14px 16px;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:18px;font-weight:600;outline:none;transition:border-color .2s,box-shadow .2s}
+  .new-project-field input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(16,185,129,0.15)}
+  .new-project-field input::placeholder{color:#334155;font-weight:400}
+  .btn-new-project{padding:14px 28px;background:linear-gradient(135deg,var(--accent2),#059669);border:none;border-radius:10px;color:#fff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .2s;white-space:nowrap}
+  .btn-new-project:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(16,185,129,0.3)}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px;animation:fadeUp .5s ease-out .2s both}
+  .project-card{background:rgba(17,24,39,0.85);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+  .project-card:hover{border-color:rgba(99,102,241,0.5);transform:translateY(-3px);box-shadow:0 8px 32px rgba(99,102,241,0.12)}
+  .project-card .pc-icon{font-size:28px;margin-bottom:10px}.project-card .pc-name{font-size:16px;font-weight:700;margin-bottom:6px}
+  .project-card .pc-meta{font-size:12px;color:var(--text-dim);display:flex;flex-direction:column;gap:3px}.project-card .pc-meta span{display:flex;align-items:center;gap:4px}
+  .project-card .pc-badge{position:absolute;top:12px;left:12px;font-size:10px;font-weight:600;padding:3px 10px;border-radius:8px}
+  .project-card .pc-badge.builtin{background:rgba(245,158,11,0.15);color:var(--accent)}.project-card .pc-badge.saved{background:rgba(16,185,129,0.15);color:var(--accent2)}
+  .project-card .pc-delete{position:absolute;bottom:12px;left:12px;background:none;border:none;color:var(--text-dim);font-size:14px;cursor:pointer;padding:4px 8px;border-radius:6px;transition:all .2s;opacity:0}
+  .project-card:hover .pc-delete{opacity:1}.project-card .pc-delete:hover{color:var(--danger);background:rgba(239,68,68,0.1)}
+  .no-projects-msg{text-align:center;padding:30px;color:var(--text-dim);font-size:14px;grid-column:1/-1}.no-projects-msg .np-icon{font-size:36px;margin-bottom:8px;opacity:.4}
+
+  /* MAIN APP */
+  .app{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 20px 60px}
+  .app-topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 0;margin-bottom:20px;border-bottom:1px solid var(--border);animation:fadeDown .4s ease-out}
+  .topbar-right{display:flex;align-items:center;gap:14px}.topbar-left{display:flex;align-items:center;gap:10px}
+  .btn-back-projects{display:flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;color:var(--text-dim);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s}
+  .btn-back-projects:hover{background:rgba(255,255,255,0.08);color:var(--text);border-color:rgba(255,255,255,0.15)}
+  .topbar-project-name{font-size:18px;font-weight:700;background:linear-gradient(135deg,var(--accent),#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .btn-save-project{display:flex;align-items:center;gap:6px;padding:8px 18px;background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(16,185,129,0.1));border:1px solid rgba(16,185,129,0.3);border-radius:10px;color:#34d399;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+  .btn-save-project:hover{background:linear-gradient(135deg,rgba(16,185,129,0.25),rgba(16,185,129,0.2));border-color:rgba(16,185,129,0.5);transform:translateY(-1px)}
+  .save-ok{font-size:12px;color:#34d399;font-weight:600;opacity:0;transition:opacity .3s}.save-ok.show{opacity:1}
+  .header{text-align:center;margin-bottom:30px;animation:fadeDown .6s ease-out}
+  .header .icon{font-size:42px;margin-bottom:8px;filter:drop-shadow(0 0 20px rgba(245,158,11,0.4))}
+  .header h1{font-size:24px;font-weight:700;background:linear-gradient(135deg,var(--accent),#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .header p{color:var(--text-dim);font-size:13px;margin-top:4px;font-weight:300}
+  .input-card{background:rgba(17,24,39,0.85);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:24px;position:relative;overflow:hidden;animation:fadeUp .5s ease-out .1s both}
+  .input-card::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),#fbbf24,var(--accent2))}
+  .input-group{display:flex;gap:12px;align-items:flex-end}.field{flex:1}
+  .field label{display:block;font-size:13px;font-weight:500;color:var(--text-dim);margin-bottom:8px}
+  .field input,.settings-field input{width:100%;padding:14px 16px;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:18px;font-weight:600;direction:ltr;text-align:right;outline:none;transition:border-color .2s,box-shadow .2s}
+  .field input:focus,.settings-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+  .field input::placeholder,.settings-field input::placeholder{color:#334155;font-weight:400}
+  .btn-add{padding:14px 28px;background:linear-gradient(135deg,var(--accent),#d97706);border:none;border-radius:10px;color:#0a0e1a;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .2s;white-space:nowrap}
+  .btn-add:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(245,158,11,0.3)}
+  .preview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+  .preview.visible{opacity:1;transform:translateY(0)}
+  .preview-item{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+  .preview-item .label{font-size:11px;color:var(--text-dim);margin-bottom:6px}.preview-item .value{font-size:20px;font-weight:700;direction:ltr;font-variant-numeric:tabular-nums}.preview-item .unit{font-size:11px;color:var(--text-dim);margin-right:2px}
+  .preview-item:nth-child(1) .value{color:var(--accent)}.preview-item:nth-child(2) .value{color:var(--accent2)}.preview-item:nth-child(3) .value{color:var(--accent3)}
+
+  /* SETTINGS */
+  .settings-section{margin-bottom:24px;animation:fadeUp .5s ease-out .12s both}
+  .settings-toggle-bar{background:rgba(17,24,39,0.85);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .3s}
+  .settings-toggle-bar.open{border-color:rgba(168,85,247,0.4)}
+  .settings-header-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:none;border:none;color:var(--text);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s}
+  .settings-header-btn:hover{background:rgba(168,85,247,0.05)}
+  .settings-header-btn .settings-left{display:flex;align-items:center;gap:10px}
+  .settings-header-btn .settings-icon{font-size:18px;transition:transform .4s}
+  .settings-toggle-bar.open .settings-icon{transform:rotate(90deg)}
+  .settings-chevron{font-size:14px;color:var(--text-dim);transition:transform .3s}.settings-toggle-bar.open .settings-chevron{transform:rotate(180deg)}
+  .settings-status{display:flex;gap:12px;font-size:12px;color:var(--text-dim)}.settings-status .active{color:var(--accent2)}
+  .settings-body{max-height:0;overflow:hidden;transition:max-height .4s ease-out,padding .3s}.settings-body.open{max-height:800px;padding:0 20px 20px}
+  .settings-tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:12px}
+  .settings-tab{padding:10px 20px;background:none;border:1px solid transparent;border-radius:10px;color:var(--text-dim);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px}
+  .settings-tab:hover{background:rgba(255,255,255,0.03);color:var(--text)}.settings-tab.active{background:rgba(168,85,247,0.12);border-color:rgba(168,85,247,0.4);color:#c084fc}
+  .settings-pane{display:none;animation:fadeUp .3s ease-out}.settings-pane.active{display:block}
+  .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .settings-field{display:flex;flex-direction:column;gap:8px}.settings-field label{font-size:13px;font-weight:500;color:var(--text-dim)}.settings-field input{font-size:16px}.settings-field .hint{font-size:11px;color:var(--text-dim);opacity:.7}
+  .settings-apply-row{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+  .settings-saved-msg{font-size:13px;color:var(--accent2);font-weight:600;opacity:0;transition:opacity .3s}.settings-saved-msg.show{opacity:1}
+  .btn-apply-settings{padding:10px 24px;background:linear-gradient(135deg,rgba(168,85,247,0.8),rgba(99,102,241,0.8));border:none;border-radius:10px;color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .2s}
+  .btn-apply-settings:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(168,85,247,0.25)}
+  .cost-single-field{max-width:340px}
+
+  /* FINANCIAL */
+  .financial-section{margin-top:24px;animation:fadeUp .5s ease-out .35s both}
+  .financial-card{background:rgba(17,24,39,0.85);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden}
+  .financial-card::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,#a855f7,#6366f1,#10b981)}
+  .financial-card h2{font-size:16px;font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+  .fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+  .fin-stat{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;transition:border-color .3s,transform .2s}
+  .fin-stat:hover{border-color:rgba(168,85,247,0.3);transform:translateY(-2px)}
+  .fin-stat .fin-label{font-size:11px;color:var(--text-dim);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}.fin-stat .fin-value{font-size:22px;font-weight:700;direction:ltr;font-variant-numeric:tabular-nums}.fin-stat .fin-sub{font-size:11px;color:var(--text-dim);margin-top:4px}
+  .fin-stat.cost .fin-value{color:var(--danger)}.fin-stat.revenue .fin-value{color:var(--accent2)}.fin-stat.years .fin-value{color:#a855f7}.fin-stat.profit .fin-value{color:var(--accent)}
+  .breakeven-bar-wrap{margin-top:8px}.breakeven-label-row{display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);margin-bottom:6px}
+  .breakeven-track{height:18px;background:rgba(255,255,255,0.04);border-radius:9px;overflow:hidden;position:relative}
+  .breakeven-fill{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--accent2),#a855f7);transition:width .8s ease-out}.breakeven-fill.exceeded{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+  .breakeven-marker{position:absolute;top:-4px;width:2px;height:26px;background:#fff;border-radius:1px;transition:right .8s ease-out;z-index:2}
+  .breakeven-marker::after{content:attr(data-label);position:absolute;top:-18px;right:50%;transform:translateX(50%);font-size:10px;color:var(--text-dim);white-space:nowrap}
+
+  /* TABLE */
+  .entries-section{animation:fadeUp .5s ease-out .2s both}
+  .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.section-header h2{font-size:16px;font-weight:600}
+  .entry-count{background:var(--surface2);padding:4px 12px;border-radius:20px;font-size:12px;color:var(--text-dim)}
+  .entries-table{background:rgba(17,24,39,0.85);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .table-header{display:grid;grid-template-columns:36px 1fr 78px 78px 90px 80px 80px 50px 36px;padding:12px 16px;background:var(--surface2);border-bottom:1px solid var(--border);font-size:11px;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px;align-items:center}
+  .table-header.no-finance{grid-template-columns:36px 1fr 86px 86px 100px 56px 36px}
+  #entriesBody{max-height:520px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(245,158,11,0.3) transparent}
+  #entriesBody::-webkit-scrollbar{width:6px}#entriesBody::-webkit-scrollbar-thumb{background:rgba(245,158,11,0.25);border-radius:3px}
+  .entry-row{display:grid;grid-template-columns:36px 1fr 78px 78px 90px 80px 80px 50px 36px;padding:12px 16px;border-bottom:1px solid rgba(30,45,74,0.5);align-items:center;font-size:13px;transition:background .15s;animation:slideIn .3s ease-out}
+  .entry-row.no-finance{grid-template-columns:36px 1fr 86px 86px 100px 56px 36px}
+  .entry-row:last-child{border-bottom:none}.entry-row:hover{background:rgba(245,158,11,0.03);cursor:pointer}
+  .entry-row.highlighted{background:rgba(245,158,11,0.08);box-shadow:inset 3px 0 0 var(--accent)}
+  .treemap-box{cursor:pointer}.treemap-box.highlighted{box-shadow:0 0 0 3px #fff,0 0 24px 4px rgba(255,255,255,0.25);transform:scale(1.06);z-index:10;filter:brightness(1.2)}
+  .entry-row .num{color:var(--text-dim);font-size:12px;font-weight:500}
+  .entry-row .val{font-weight:600;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+  .entry-row .val.dc{color:var(--accent)}.entry-row .val.ac{color:var(--accent2)}.entry-row .val.energy{color:var(--accent3)}.entry-row .val.cost-val{color:#f87171;font-size:12px}.entry-row .val.rev-val{color:#34d399;font-size:12px}
+  .area-cell{display:flex;flex-direction:column;gap:5px}.area-cell .area-value{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+  .area-bar-track{width:100%;height:6px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden}.area-bar-fill{height:100%;border-radius:3px;transition:width .5s ease-out}
+  .change-badge{font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;direction:ltr;text-align:center;white-space:nowrap}
+  .change-badge.up{color:#34d399;background:rgba(52,211,153,0.12)}.change-badge.down{color:#f87171;background:rgba(248,113,113,0.12)}.change-badge.first{color:var(--text-dim);background:rgba(255,255,255,0.05);font-size:10px}
+  .btn-delete{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:16px;padding:4px;border-radius:6px;transition:color .15s,background .15s;display:flex;align-items:center;justify-content:center}
+  .btn-delete:hover{color:var(--danger);background:rgba(239,68,68,0.1)}
+  .sum-row{display:grid;grid-template-columns:36px 1fr 78px 78px 90px 80px 80px 50px 36px;padding:16px;background:linear-gradient(135deg,rgba(245,158,11,0.06),rgba(16,185,129,0.04));border-top:2px solid var(--border);font-weight:700;font-size:14px;align-items:center}
+  .sum-row.no-finance{grid-template-columns:36px 1fr 86px 86px 100px 56px 36px}
+  .sum-row .label-sum{font-size:13px;color:var(--accent)}.sum-row .val{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+  .empty-state{text-align:center;padding:48px 20px;color:var(--text-dim)}.empty-state .empty-icon{font-size:40px;margin-bottom:12px;opacity:.5}.empty-state p{font-size:14px;font-weight:300}
+  .btn-clear{background:none;border:1px solid rgba(239,68,68,0.3);color:var(--danger);padding:8px 18px;border-radius:8px;font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s}
+  .btn-clear:hover{background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.5)}
+
+  /* TREEMAP */
+  .viz-section{margin-top:28px;animation:fadeUp .5s ease-out .3s both}.viz-section h2{font-size:16px;font-weight:600;margin-bottom:16px}
+  .treemap-container{background:rgba(17,24,39,0.85);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+  .treemap{width:100%;position:relative;border-radius:8px;overflow:hidden}
+  .treemap-box{position:absolute;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;cursor:default;transition:transform .2s,box-shadow .2s,filter .2s;overflow:hidden;animation:boxPop .4s ease-out both}
+  .treemap-box:hover{transform:scale(1.04);box-shadow:0 8px 32px rgba(0,0,0,0.5);z-index:5;filter:brightness(1.15)}
+  .treemap-box .box-num{font-size:11px;font-weight:700;opacity:.7}.treemap-box .box-area{font-size:18px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,0.3)}.treemap-box .box-unit{font-size:10px;opacity:.7;margin-top:1px}.treemap-box .box-detail{font-size:10px;opacity:.6;margin-top:3px}
+  .treemap-box.small-box .box-area{font-size:12px}.treemap-box.small-box .box-unit,.treemap-box.small-box .box-detail{display:none}
+  .treemap-box.tiny-box .box-area{font-size:10px}.treemap-box.tiny-box .box-num,.treemap-box.tiny-box .box-unit,.treemap-box.tiny-box .box-detail{display:none}
+  .treemap-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-dim)}.legend-swatch{width:14px;height:14px;border-radius:4px}.legend-val{font-weight:600;color:var(--text);direction:ltr}
+
+  /* SUMMARY MODAL */
+  .summary-overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:300;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+  .summary-overlay.open{opacity:1;pointer-events:all}
+  .summary-modal{background:var(--surface);border:1px solid var(--border);border-radius:20px;width:960px;max-width:95vw;max-height:92vh;overflow-y:auto;padding:32px;position:relative;transform:translateY(30px) scale(0.96);transition:transform .35s ease-out;box-shadow:0 30px 100px rgba(0,0,0,0.6);scrollbar-width:thin;scrollbar-color:rgba(245,158,11,0.3) transparent}
+  .summary-overlay.open .summary-modal{transform:translateY(0) scale(1)}
+  .summary-modal::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),#a855f7,var(--accent2));border-radius:20px 20px 0 0}
+  .summary-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}
+  .summary-top h2{font-size:22px;font-weight:700;background:linear-gradient(135deg,var(--accent),#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .summary-top-actions{display:flex;gap:10px;align-items:center}
+  .btn-export-pdf{display:flex;align-items:center;gap:8px;padding:10px 22px;background:linear-gradient(135deg,#ef4444,#dc2626);border:none;border-radius:10px;color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .2s}
+  .btn-export-pdf:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(239,68,68,0.3)}
+  .btn-close-summary{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text-dim);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+  .btn-close-summary:hover{background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.3);color:var(--danger)}
+  .summary-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:28px}
+  .summary-kpi{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+  .summary-kpi .kpi-icon{font-size:22px;margin-bottom:6px}.summary-kpi .kpi-label{font-size:11px;color:var(--text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}.summary-kpi .kpi-value{font-size:20px;font-weight:700;direction:ltr;font-variant-numeric:tabular-nums}
+  .summary-kpi.kpi-cost .kpi-value{color:#f87171}.summary-kpi.kpi-rev .kpi-value{color:#34d399}.summary-kpi.kpi-payback .kpi-value{color:#c084fc}.summary-kpi.kpi-profit .kpi-value{color:var(--accent)}.summary-kpi.kpi-dc .kpi-value{color:var(--accent)}.summary-kpi.kpi-ac .kpi-value{color:var(--accent2)}
+  .summary-section-title{font-size:15px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}.summary-table-wrap{overflow-x:auto;margin-bottom:24px}
+  .summary-table{width:100%;border-collapse:collapse;font-size:13px}
+  .summary-table th{background:var(--surface2);padding:12px 14px;text-align:right;font-size:11px;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--border);white-space:nowrap}
+  .summary-table td{padding:10px 14px;border-bottom:1px solid rgba(30,45,74,0.5);font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+  .summary-table tr:hover td{background:rgba(245,158,11,0.03)}
+  .summary-table .col-num{text-align:center;color:var(--text-dim);font-size:12px;direction:rtl}.summary-table .col-dc{color:var(--accent);font-weight:600}.summary-table .col-ac{color:var(--accent2);font-weight:600}.summary-table .col-energy{color:var(--accent3);font-weight:600}.summary-table .col-cost{color:#f87171;font-weight:600}.summary-table .col-rev{color:#34d399;font-weight:600}.summary-table .col-payback{color:#c084fc;font-weight:600}.summary-table .col-area{font-weight:600}
+  .summary-table tfoot td{background:linear-gradient(135deg,rgba(245,158,11,0.06),rgba(16,185,129,0.04));border-top:2px solid var(--border);font-weight:700;font-size:14px;padding:14px}.summary-table tfoot .col-label{color:var(--accent);direction:rtl;text-align:right}
+  .payback-mini{display:flex;align-items:center;gap:8px;direction:ltr}.payback-mini-bar{flex:1;height:5px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;min-width:40px}.payback-mini-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#34d399,#c084fc)}
+  .yearly-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px}
+  .yearly-table th{background:var(--surface2);padding:10px 14px;text-align:right;font-size:11px;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--border)}
+  .yearly-table td{padding:8px 14px;border-bottom:1px solid rgba(30,45,74,0.4);font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+  .yearly-table .yr-positive{color:#34d399;font-weight:600}.yearly-table .yr-negative{color:#f87171;font-weight:600}.yearly-table .yr-breakeven{background:rgba(168,85,247,0.08)}.yearly-table .yr-breakeven td{font-weight:700}
+  .summary-note{text-align:center;padding:12px;font-size:12px;color:var(--text-dim);border-top:1px solid var(--border);margin-top:8px}
+  .btn-view-summary{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(99,102,241,0.1));border:1px solid rgba(168,85,247,0.3);border-radius:12px;color:#c084fc;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:16px}
+  .btn-view-summary:hover{background:linear-gradient(135deg,rgba(168,85,247,0.25),rgba(99,102,241,0.2));border-color:rgba(168,85,247,0.5);transform:translateY(-1px);box-shadow:0 6px 24px rgba(168,85,247,0.15)}
+
+  /* PRINT */
+  @media print{body{background:#fff!important;color:#111!important;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bg-scene,.login-overlay,.welcome-toast,.app,.project-hub,.summary-overlay{display:none!important}#printArea{display:block!important;position:static!important;width:100%!important}#printArea *{color:#111!important;-webkit-text-fill-color:#111!important}#printArea .print-header{text-align:center;padding:16px 0;border-bottom:3px solid #333;margin-bottom:16px}#printArea .print-header h1{font-size:20pt}#printArea .print-header p{font-size:10pt;color:#666!important;-webkit-text-fill-color:#666!important}#printArea .print-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}#printArea .print-kpi{border:1px solid #ccc;border-radius:6px;padding:10px;text-align:center}#printArea .print-kpi .pk-label{font-size:8pt;color:#666!important;-webkit-text-fill-color:#666!important}#printArea .print-kpi .pk-value{font-size:14pt;font-weight:700}#printArea table{width:100%;border-collapse:collapse;margin-bottom:16px;page-break-inside:auto}#printArea th{background:#f0f0f0!important;padding:6px 8px;text-align:right;font-size:8pt;font-weight:700;border:1px solid #ccc}#printArea td{padding:5px 8px;border:1px solid #ddd;font-size:9pt;text-align:right;direction:ltr}#printArea tfoot td{background:#f5f5f5!important;font-weight:700;border-top:2px solid #333}#printArea .print-section-title{font-size:12pt;font-weight:700;margin:14px 0 8px;padding-bottom:4px;border-bottom:2px solid #333}#printArea .print-footer{text-align:center;font-size:8pt;color:#999!important;-webkit-text-fill-color:#999!important;margin-top:20px;padding-top:8px;border-top:1px solid #ccc}}
+  #printArea{display:none}
+
+  @media(max-width:640px){.header h1{font-size:22px}.input-group{flex-direction:column}.btn-add{width:100%;text-align:center}.preview{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr}.settings-tabs{flex-wrap:wrap}.table-header,.entry-row,.sum-row{grid-template-columns:28px 1fr 54px 54px 68px 62px 62px 40px 28px;font-size:10px;padding:10px 8px}.table-header.no-finance,.entry-row.no-finance,.sum-row.no-finance{grid-template-columns:28px 1fr 60px 60px 76px 44px 28px}.table-header{font-size:9px}.fin-grid{grid-template-columns:1fr 1fr}.summary-modal{padding:20px}.summary-kpis{grid-template-columns:1fr 1fr}.new-project-input-row{flex-direction:column}.btn-new-project{width:100%;text-align:center}.projects-grid{grid-template-columns:1fr 1fr}.app-topbar{flex-direction:column;gap:12px;align-items:stretch}.topbar-right,.topbar-left{justify-content:center}}
 </style>
 </head>
 <body>
-
-<!-- Animated Background -->
 <div class="bg-scene">
-  <canvas class="stars-canvas" id="starsCanvas"></canvas>
-  <div class="grid-overlay"></div>
-  <div class="aurora"></div>
-  <div class="sun"></div>
-  <div class="sun-rays">
-    <div class="ray"></div><div class="ray"></div><div class="ray"></div>
-    <div class="ray"></div><div class="ray"></div><div class="ray"></div>
-  </div>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <div class="orb orb-4"></div>
-  <div class="orb orb-5"></div>
-  <div class="shooting-star shooting-star-1"></div>
-  <div class="shooting-star shooting-star-2"></div>
-  <div class="shooting-star shooting-star-3"></div>
+  <canvas class="stars-canvas" id="starsCanvas"></canvas><div class="grid-overlay"></div><div class="aurora"></div><div class="sun"></div>
+  <div class="sun-rays"><div class="ray"></div><div class="ray"></div><div class="ray"></div><div class="ray"></div><div class="ray"></div><div class="ray"></div></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="orb orb-4"></div><div class="orb orb-5"></div>
+  <div class="shooting-star shooting-star-1"></div><div class="shooting-star shooting-star-2"></div><div class="shooting-star shooting-star-3"></div>
 </div>
-
-<!-- Login Screen -->
 <div class="login-overlay" id="loginOverlay">
-  <div class="login-card">
-    <div class="login-icon">🌤️</div>
-    <h2>מחשבון אנרגיה סולארית</h2>
-    <p class="login-sub">התחבר כדי להמשיך</p>
-    <div class="login-field">
-      <label>שם משתמש</label>
-      <input type="text" id="loginName" placeholder="הכנס שם" autocomplete="off">
-    </div>
-    <div class="login-field password-field">
-      <label>סיסמה</label>
-      <input type="password" id="loginPass" placeholder="••••" autocomplete="off">
-      <button class="toggle-pass" id="togglePass" onclick="togglePassword()">👁️</button>
-    </div>
-    <button class="btn-login" onclick="doLogin()">התחבר</button>
-    <div class="login-error" id="loginError"></div>
+  <div class="login-card"><div class="login-icon">🌤️</div><h2>מחשבון אנרגיה סולארית</h2><p class="login-sub">התחבר כדי להמשיך</p>
+    <div class="login-field"><label>שם משתמש</label><input type="text" id="loginName" placeholder="הכנס שם" autocomplete="off"></div>
+    <div class="login-field password-field"><label>סיסמה</label><input type="password" id="loginPass" placeholder="••••" autocomplete="off"><button class="toggle-pass" id="togglePass" onclick="togglePassword()">👁️</button></div>
+    <button class="btn-login" onclick="doLogin()">התחבר</button><div class="login-error" id="loginError"></div>
   </div>
 </div>
-
-<!-- Welcome Toast -->
-<div class="welcome-toast" id="welcomeToast">👋 !שלום שמעון, ברוך הבא</div>
-
+<div class="welcome-toast" id="welcomeToast"></div>
+<div class="project-hub hidden" id="projectHub">
+  <div class="hub-header"><div class="icon">☀️</div><h1>הפרוייקטים שלי</h1><p>צור פרוייקט חדש או המשך פרוייקט קיים</p></div>
+  <div class="new-project-card"><div class="hub-section-title">✨ פרוייקט חדש</div>
+    <div class="new-project-input-row"><div class="new-project-field"><label>שם הפרוייקט</label><input type="text" id="newProjectName" placeholder="לדוגמה: גגות תעשיה - נתניה" autocomplete="off"></div><button class="btn-new-project" onclick="createNewProject()">➕ צור פרוייקט</button></div>
+  </div>
+  <div class="hub-section-title">📁 פרוייקטים קיימים</div><div class="projects-grid" id="projectsGrid"></div>
+</div>
 <div class="app hidden" id="mainApp">
-  <div class="header">
-    <div class="icon">☀️</div>
-    <h1>מחשבון אנרגיה סולארית</h1>
-    <p>חישוב DC, AC וקיבולת אנרגיה לפי גודל שטח</p>
+  <div class="app-topbar"><div class="topbar-right"><button class="btn-back-projects" onclick="backToProjects()">→ חזרה לפרוייקטים</button><span class="topbar-project-name" id="topbarProjectName"></span></div><div class="topbar-left"><span class="save-ok" id="saveOk">✓ נשמר</span><button class="btn-save-project" onclick="saveCurrentProject()">💾 שמור פרוייקט</button></div></div>
+  <div class="header"><div class="icon">☀️</div><h1>מחשבון אנרגיה סולארית</h1><p>חישוב DC, AC וקיבולת אנרגיה לפי גודל שטח</p></div>
+  <div class="input-card"><div class="input-group"><div class="field"><label>גודל מוערך (מ"ר)</label><input type="text" id="areaInput" placeholder="3487.2" inputmode="decimal" autocomplete="off"></div><button class="btn-add" onclick="addEntry()">הוסף חישוב</button></div>
+    <div class="preview" id="preview"><div class="preview-item"><div class="label">DC <span class="unit">(kWp)</span></div><div class="value" id="prevDC">—</div></div><div class="preview-item"><div class="label">AC <span class="unit">(kW)</span></div><div class="value" id="prevAC">—</div></div><div class="preview-item"><div class="label">קיבולת אנרגיה <span class="unit">(kWh)</span></div><div class="value" id="prevEnergy">—</div></div></div>
   </div>
-
-  <div class="input-card">
-    <div class="input-group">
-      <div class="field">
-        <label>גודל מוערך (מ"ר)</label>
-        <input type="text" id="areaInput" placeholder="3487.2" inputmode="decimal" autocomplete="off">
-      </div>
-      <button class="btn-add" onclick="addEntry()">הוסף חישוב</button>
-    </div>
-    <div class="preview" id="preview">
-      <div class="preview-item">
-        <div class="label">DC <span class="unit">(kWp)</span></div>
-        <div class="value" id="prevDC">—</div>
-      </div>
-      <div class="preview-item">
-        <div class="label">AC <span class="unit">(kW)</span></div>
-        <div class="value" id="prevAC">—</div>
-      </div>
-      <div class="preview-item">
-        <div class="label">קיבולת אנרגיה <span class="unit">(kWh)</span></div>
-        <div class="value" id="prevEnergy">—</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Presets -->
-  <div class="presets-section" id="presetsSection">
-    <div class="presets-bar">
-      <span class="presets-label">📁 פרוייקטים קיימים</span>
-      <div class="presets-buttons">
-        <button class="btn-preset" onclick="loadPreset('a')">
-          <span class="preset-icon">⚡</span>
-          <span class="preset-name">פרוייקט א</span>
-          <span class="preset-count">39 שטחים</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="entries-section">
-    <div class="section-header">
-      <h2>חישובים</h2>
-      <div style="display:flex;gap:10px;align-items:center;">
-        <span class="entry-count" id="entryCount">0 רשומות</span>
-        <button class="btn-clear hidden" id="clearBtn" onclick="clearAll()">נקה הכל</button>
-      </div>
-    </div>
-    <div class="entries-table">
-      <div class="table-header">
-        <div>#</div>
-        <div>שטח (מ"ר)</div>
-        <div>DC</div>
-        <div>AC</div>
-        <div>קיבולת אנרגיה</div>
-        <div>שינוי</div>
-        <div></div>
-      </div>
-      <div id="entriesBody">
-        <div class="empty-state">
-          <div class="empty-icon">📊</div>
-          <p>הכנס גודל שטח והוסף חישוב</p>
-        </div>
-      </div>
-      <div class="sum-row hidden" id="sumRow">
-        <div class="label-sum">סה"כ</div>
-        <div class="val area" id="sumArea">—</div>
-        <div class="val dc" id="sumDC">—</div>
-        <div class="val ac" id="sumAC">—</div>
-        <div class="val energy" id="sumEnergy">—</div>
-        <div></div><div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="viz-section hidden" id="vizSection">
-    <h2>📐 השוואה ויזואלית</h2>
-    <div class="treemap-container">
-      <div class="treemap" id="treemap"></div>
-      <div class="treemap-legend" id="treemapLegend"></div>
-    </div>
-  </div>
+  <div class="settings-section"><div class="settings-toggle-bar" id="settingsBar"><button class="settings-header-btn" onclick="toggleSettings()"><span class="settings-left"><span class="settings-icon">⚙️</span><span>הגדרות</span></span><span class="settings-status" id="settingsStatus"><span id="statusTariff">תעריף: לא הוגדר</span><span>|</span><span id="statusCost">עלות: לא הוגדר</span></span><span class="settings-chevron">▼</span></button>
+    <div class="settings-body" id="settingsBody"><div class="settings-tabs"><button class="settings-tab active" onclick="switchSettingsTab('tariff',this)"><span class="tab-icon">💰</span>קבע תעריף</button><button class="settings-tab" onclick="switchSettingsTab('cost',this)"><span class="tab-icon">🏗️</span>עלות הפרוייקט</button></div>
+      <div class="settings-pane active" id="pane-tariff"><div class="settings-grid"><div class="settings-field"><label>תעריף DC (₪ לכל kWp לשנה)</label><input type="text" id="tariffDC" placeholder="420" inputmode="decimal" autocomplete="off"><span class="hint">הכנסה שנתית לכל kWp מיוצר</span></div><div class="settings-field"><label>תעריף AC (₪ לכל kW לשנה)</label><input type="text" id="tariffAC" placeholder="550" inputmode="decimal" autocomplete="off"><span class="hint">הכנסה שנתית לכל kW מיוצר</span></div></div><div class="settings-apply-row"><span class="settings-saved-msg" id="savedMsgTariff">✓ התעריף נשמר</span><button class="btn-apply-settings" onclick="applySettings()">שמור והחל</button></div></div>
+      <div class="settings-pane" id="pane-cost"><div class="settings-grid"><div class="settings-field cost-single-field"><label>עלות הקמת הפרוייקט (₪)</label><input type="text" id="projectCost" placeholder="1,500,000" inputmode="decimal" autocomplete="off"><span class="hint">סה"כ עלות ההקמה כולל התקנה</span></div></div><div class="settings-apply-row"><span class="settings-saved-msg" id="savedMsgCost">✓ העלות נשמרה</span><button class="btn-apply-settings" onclick="applySettings()">שמור והחל</button></div></div>
+    </div></div></div>
+  <div class="entries-section"><div class="section-header"><h2>חישובים</h2><div style="display:flex;gap:10px;align-items:center;"><span class="entry-count" id="entryCount">0 רשומות</span><button class="btn-clear hidden" id="clearBtn" onclick="clearAll()">נקה הכל</button></div></div>
+    <div class="entries-table"><div class="table-header no-finance" id="tableHeader"><div>#</div><div>שטח (מ"ר)</div><div>DC</div><div>AC</div><div>אנרגיה</div><div>שינוי</div><div></div></div><div id="entriesBody"><div class="empty-state"><div class="empty-icon">📊</div><p>הכנס גודל שטח והוסף חישוב</p></div></div><div class="sum-row hidden no-finance" id="sumRow"></div></div></div>
+  <div class="financial-section hidden" id="financialSection"><div class="financial-card"><h2>📊 סיכום כלכלי</h2><div class="fin-grid"><div class="fin-stat cost"><div class="fin-label">עלות הפרוייקט</div><div class="fin-value" id="finCost">—</div><div class="fin-sub">השקעה חד-פעמית</div></div><div class="fin-stat revenue"><div class="fin-label">הכנסה שנתית</div><div class="fin-value" id="finRevenue">—</div><div class="fin-sub" id="finRevSub">מכל השטחים</div></div><div class="fin-stat years"><div class="fin-label">החזר השקעה</div><div class="fin-value" id="finYears">—</div><div class="fin-sub">שנים עד נקודת איזון</div></div><div class="fin-stat profit"><div class="fin-label">רווח נטו (25 שנה)</div><div class="fin-value" id="finProfit">—</div><div class="fin-sub">לאחר החזר השקעה</div></div></div>
+    <div class="breakeven-bar-wrap"><div class="breakeven-label-row"><span>עלות הפרוייקט</span><span id="breakevenYearLabel">נקודת איזון</span><span>הכנסה מצטברת (25 שנה)</span></div><div class="breakeven-track"><div class="breakeven-fill" id="breakevenFill" style="width:0%"></div><div class="breakeven-marker" id="breakevenMarker" style="right:50%;" data-label=""></div></div></div>
+    <button class="btn-view-summary" onclick="openSummary()">📋 צפה בסיכום מלא</button></div></div>
+  <div class="viz-section hidden" id="vizSection"><h2>📐 השוואה ויזואלית</h2><div class="treemap-container"><div class="treemap" id="treemap"></div><div class="treemap-legend" id="treemapLegend"></div></div></div>
 </div>
-
+<div class="summary-overlay" id="summaryOverlay" onclick="closeSummaryOutside(event)"><div class="summary-modal"><div class="summary-top"><h2>📋 סיכום פרוייקט סולארי</h2><div class="summary-top-actions"><button class="btn-export-pdf" onclick="exportPDF()">📄 ייצא ל-PDF</button><button class="btn-close-summary" onclick="closeSummary()">✕</button></div></div><div id="summaryContent"></div></div></div>
+<div id="printArea"></div>
 <script>
-// ===== LOGIN =====
-const VALID_USER = 'שמעון';
-const VALID_PASS = '1212';
+let entries=[];let currentProject=null;let settings={tariffDC:0,tariffAC:0,projectCost:0,hasTariff:false,hasCost:false};
+const BUILTIN_PROJECTS={'builtin-a':{id:'builtin-a',name:'פרוייקט א',builtin:true,areas:[3487,7680,1572,1440,3000,720,720,600,1272,859,643,607,358,1217,588,1934.4,3410.4,1440,5040,2760,2107.2,1543.2,720,384,437,247,288,463.2,612,204,180,648,660,528,658,960,574,936,494],settings:{tariffDC:0,tariffAC:0,projectCost:0,hasTariff:false,hasCost:false}}};
+function getSavedProjects(){try{return JSON.parse(localStorage.getItem('solar_projects')||'{}')}catch{return {}}}
+function setSavedProjects(p){localStorage.setItem('solar_projects',JSON.stringify(p))}
+const VALID_USER='שמעון',VALID_PASS='1212';
+function togglePassword(){const p=document.getElementById('loginPass'),b=document.getElementById('togglePass');if(p.type==='password'){p.type='text';b.textContent='🙈'}else{p.type='password';b.textContent='👁️'}}
+function doLogin(){const name=document.getElementById('loginName').value.trim(),pass=document.getElementById('loginPass').value.trim(),err=document.getElementById('loginError');if(!name||!pass){err.textContent='יש למלא את כל השדות';err.classList.add('visible');setTimeout(()=>err.classList.remove('visible'),500);return}if(name!==VALID_USER||pass!==VALID_PASS){err.textContent='שם משתמש או סיסמה שגויים';err.classList.add('visible');setTimeout(()=>err.classList.remove('visible'),500);const c=document.querySelector('.login-card');c.style.animation='none';c.offsetHeight;c.style.animation='errorShake .4s ease-out';return}document.getElementById('loginOverlay').classList.add('fade-out');setTimeout(()=>{document.getElementById('loginOverlay').style.display='none';showToast('👋 שלום שמעון, ברוך הבא!');showProjectHub()},500)}
+document.getElementById('loginName').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('loginPass').focus()});document.getElementById('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});document.getElementById('loginName').focus();
+function showToast(msg){const t=document.getElementById('welcomeToast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+function showProjectHub(){document.getElementById('projectHub').classList.remove('hidden');document.getElementById('mainApp').classList.add('hidden');renderProjectsGrid();setTimeout(()=>document.getElementById('newProjectName').focus(),100)}
+function renderProjectsGrid(){const grid=document.getElementById('projectsGrid');const saved=getSavedProjects();const all=[];Object.values(BUILTIN_PROJECTS).forEach(p=>all.push({...p,type:'builtin'}));Object.values(saved).forEach(p=>all.push({...p,type:'saved'}));
+  if(all.length===0){grid.innerHTML='<div class="no-projects-msg"><div class="np-icon">📂</div><p>אין פרוייקטים. צור פרוייקט חדש!</p></div>';return}
+  grid.innerHTML=all.map(p=>{const areas=p.areas||(p.entries||[]).map(e=>typeof e==='object'?e.area:e);const cnt=areas.length;const total=areas.reduce((s,a)=>s+(typeof a==='object'?a.area:a),0);const ds=p.lastSaved?new Date(p.lastSaved).toLocaleDateString('he-IL',{day:'numeric',month:'short',year:'numeric'}):'';const bc=p.type==='builtin'?'builtin':'saved';const bt=p.type==='builtin'?'מובנה':'נשמר';const del=p.type==='saved'?`<button class="pc-delete" onclick="event.stopPropagation();deleteProject('${p.id}')" title="מחק">🗑️</button>`:'';
+    return `<div class="project-card" onclick="openProject('${p.id}','${p.type}')"><span class="pc-badge ${bc}">${bt}</span><div class="pc-icon">${p.type==='builtin'?'⚡':'📐'}</div><div class="pc-name">${p.name}</div><div class="pc-meta"><span>📊 ${cnt} שטחים</span><span>📏 ${fmt(total)} מ"ר</span>${ds?`<span>📅 ${ds}</span>`:''}</div>${del}</div>`}).join('')}
+function createNewProject(){const ni=document.getElementById('newProjectName'),name=ni.value.trim();if(!name){ni.style.borderColor='var(--danger)';ni.style.boxShadow='0 0 0 3px rgba(239,68,68,0.15)';setTimeout(()=>{ni.style.borderColor='';ni.style.boxShadow=''},800);return}currentProject={id:'proj_'+Date.now(),name,entries:[],settings:{tariffDC:0,tariffAC:0,projectCost:0,hasTariff:false,hasCost:false}};entries=[];settings={...currentProject.settings};ni.value='';openMainApp()}
+document.getElementById('newProjectName').addEventListener('keydown',e=>{if(e.key==='Enter')createNewProject()});
+function openProject(id,type){if(type==='builtin'){const bp=BUILTIN_PROJECTS[id];currentProject={id:'proj_'+Date.now(),name:bp.name,entries:bp.areas.map(a=>calculate(a)),settings:{...bp.settings}};entries=[...currentProject.entries];settings={...currentProject.settings}}else{const saved=getSavedProjects(),sp=saved[id];if(!sp)return;currentProject={...sp};entries=(sp.entries||[]).map(e=>({...e}));settings={...(sp.settings||{tariffDC:0,tariffAC:0,projectCost:0,hasTariff:false,hasCost:false})}}openMainApp()}
+function deleteProject(id){if(!confirm('למחוק את הפרוייקט?'))return;const s=getSavedProjects();delete s[id];setSavedProjects(s);renderProjectsGrid()}
+function openMainApp(){document.getElementById('projectHub').classList.add('hidden');document.getElementById('mainApp').classList.remove('hidden');document.getElementById('topbarProjectName').textContent='☀️ '+currentProject.name;
+  document.getElementById('tariffDC').value=settings.tariffDC>0?settings.tariffDC:'';document.getElementById('tariffAC').value=settings.tariffAC>0?settings.tariffAC:'';document.getElementById('projectCost').value=settings.projectCost>0?settings.projectCost:'';
+  if(settings.hasTariff){document.getElementById('statusTariff').textContent='תעריף: ✓';document.getElementById('statusTariff').classList.add('active')}else{document.getElementById('statusTariff').textContent='תעריף: לא הוגדר';document.getElementById('statusTariff').classList.remove('active')}
+  if(settings.hasCost){document.getElementById('statusCost').textContent='עלות: ✓';document.getElementById('statusCost').classList.add('active')}else{document.getElementById('statusCost').textContent='עלות: לא הוגדר';document.getElementById('statusCost').classList.remove('active')}
+  renderEntries();setTimeout(()=>document.getElementById('areaInput').focus(),100)}
+function backToProjects(){if(entries.length>0&&confirm('לשמור את הפרוייקט לפני יציאה?'))saveCurrentProject();document.getElementById('mainApp').classList.add('hidden');document.getElementById('areaInput').value='';document.getElementById('preview').classList.remove('visible');document.getElementById('tariffDC').value='';document.getElementById('tariffAC').value='';document.getElementById('projectCost').value='';document.getElementById('settingsBar').classList.remove('open');document.getElementById('settingsBody').classList.remove('open');currentProject=null;entries=[];settings={tariffDC:0,tariffAC:0,projectCost:0,hasTariff:false,hasCost:false};showProjectHub()}
+function saveCurrentProject(){if(!currentProject)return;currentProject.entries=entries.map(e=>({...e}));currentProject.settings={...settings};currentProject.lastSaved=Date.now();const s=getSavedProjects();s[currentProject.id]={...currentProject};setSavedProjects(s);document.getElementById('saveOk').classList.add('show');setTimeout(()=>document.getElementById('saveOk').classList.remove('show'),2000);showToast('💾 הפרוייקט נשמר בהצלחה!')}
 
-function togglePassword() {
-  const passInput = document.getElementById('loginPass');
-  const btn = document.getElementById('togglePass');
-  if (passInput.type === 'password') {
-    passInput.type = 'text';
-    btn.textContent = '🙈';
-  } else {
-    passInput.type = 'password';
-    btn.textContent = '👁️';
-  }
-}
+const input=document.getElementById('areaInput');
+const COLORS=[{bg:'rgba(245,158,11,0.85)',text:'#0a0e1a',border:'#f59e0b'},{bg:'rgba(16,185,129,0.85)',text:'#0a0e1a',border:'#10b981'},{bg:'rgba(59,130,246,0.85)',text:'#fff',border:'#3b82f6'},{bg:'rgba(168,85,247,0.85)',text:'#fff',border:'#a855f7'},{bg:'rgba(236,72,153,0.85)',text:'#fff',border:'#ec4899'},{bg:'rgba(20,184,166,0.85)',text:'#0a0e1a',border:'#14b8a6'},{bg:'rgba(249,115,22,0.85)',text:'#0a0e1a',border:'#f97316'},{bg:'rgba(99,102,241,0.85)',text:'#fff',border:'#6366f1'},{bg:'rgba(234,179,8,0.85)',text:'#0a0e1a',border:'#eab308'},{bg:'rgba(244,63,94,0.85)',text:'#fff',border:'#f43f5e'},{bg:'rgba(34,197,94,0.85)',text:'#0a0e1a',border:'#22c55e'},{bg:'rgba(56,189,248,0.85)',text:'#0a0e1a',border:'#38bdf8'}];
+function getColor(i){return COLORS[i%COLORS.length]}function fmt(n){return n.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:2})}function fmtMoney(n){if(n>=1e6)return '₪'+(n/1e6).toFixed(2)+'M';if(n>=1e3)return '₪'+(n/1e3).toFixed(1)+'K';return '₪'+n.toFixed(0)}function fmtMoneyFull(n){return '₪'+n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0})}function calculate(a){const dc=a/8,ac=dc/1.5,energy=dc*4;return{area:a,dc,ac,energy}}function hasFinance(){return settings.hasTariff&&settings.hasCost}function calcRevenue(e){return(e.dc*settings.tariffDC)+(e.ac*settings.tariffAC)}
+function toggleSettings(){document.getElementById('settingsBar').classList.toggle('open');document.getElementById('settingsBody').classList.toggle('open')}
+function switchSettingsTab(tab,btn){document.querySelectorAll('.settings-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.settings-pane').forEach(p=>p.classList.remove('active'));btn.classList.add('active');document.getElementById('pane-'+tab).classList.add('active')}
+function applySettings(){const tDC=parseFloat(document.getElementById('tariffDC').value.replace(/,/g,'')),tAC=parseFloat(document.getElementById('tariffAC').value.replace(/,/g,'')),pC=parseFloat(document.getElementById('projectCost').value.replace(/,/g,''));if(!isNaN(tDC)&&tDC>0)settings.tariffDC=tDC;if(!isNaN(tAC)&&tAC>0)settings.tariffAC=tAC;if(!isNaN(pC)&&pC>0)settings.projectCost=pC;settings.hasTariff=settings.tariffDC>0||settings.tariffAC>0;settings.hasCost=settings.projectCost>0;if(settings.hasTariff){document.getElementById('statusTariff').textContent='תעריף: ✓';document.getElementById('statusTariff').classList.add('active')}if(settings.hasCost){document.getElementById('statusCost').textContent='עלות: ✓';document.getElementById('statusCost').classList.add('active')}const ap=document.querySelector('.settings-pane.active'),mid=ap.id==='pane-tariff'?'savedMsgTariff':'savedMsgCost',m=document.getElementById(mid);m.classList.add('show');setTimeout(()=>m.classList.remove('show'),2000);renderEntries()}
+input.addEventListener('input',()=>{const v=parseFloat(input.value.replace(/,/g,'')),p=document.getElementById('preview');if(!isNaN(v)&&v>0){const r=calculate(v);document.getElementById('prevDC').textContent=fmt(r.dc);document.getElementById('prevAC').textContent=fmt(r.ac);document.getElementById('prevEnergy').textContent=fmt(r.energy);p.classList.add('visible')}else{['prevDC','prevAC','prevEnergy'].forEach(id=>document.getElementById(id).textContent='—');p.classList.remove('visible')}});
+input.addEventListener('keydown',e=>{if(e.key==='Enter')addEntry()});
+function addEntry(){const v=parseFloat(input.value.replace(/,/g,''));if(isNaN(v)||v<=0){input.style.borderColor='var(--danger)';input.style.boxShadow='0 0 0 3px rgba(239,68,68,0.15)';setTimeout(()=>{input.style.borderColor='';input.style.boxShadow=''},800);return}entries.push(calculate(v));input.value='';document.getElementById('preview').classList.remove('visible');['prevDC','prevAC','prevEnergy'].forEach(id=>document.getElementById(id).textContent='—');input.focus();renderEntries()}
+function highlightEntry(idx){document.querySelectorAll('.entry-row.highlighted').forEach(r=>r.classList.remove('highlighted'));document.querySelectorAll('.treemap-box.highlighted').forEach(b=>b.classList.remove('highlighted'));const row=document.querySelector(`.entry-row[data-idx="${idx}"]`);if(row){row.classList.add('highlighted');row.scrollIntoView({behavior:'smooth',block:'nearest'})}const box=document.querySelector(`.treemap-box[data-idx="${idx}"]`);if(box){box.classList.add('highlighted')}clearTimeout(window._hl);window._hl=setTimeout(()=>{document.querySelectorAll('.highlighted').forEach(r=>r.classList.remove('highlighted'))},3000)}
+function highlightFromBox(idx){highlightEntry(idx);const body=document.getElementById('entriesBody'),row=document.querySelector(`.entry-row[data-idx="${idx}"]`);if(row&&body)body.scrollTo({top:row.offsetTop-body.offsetTop-40,behavior:'smooth'})}
+function removeEntry(idx){entries.splice(idx,1);renderEntries()}function clearAll(){entries.length=0;renderEntries()}
+function renderEntries(){const body=document.getElementById('entriesBody'),sumRow=document.getElementById('sumRow'),clearBtn=document.getElementById('clearBtn'),countEl=document.getElementById('entryCount'),vizSection=document.getElementById('vizSection'),th=document.getElementById('tableHeader'),finSec=document.getElementById('financialSection');const sf=hasFinance();countEl.textContent=entries.length+' רשומות';
+  if(sf){th.classList.remove('no-finance');th.innerHTML='<div>#</div><div>שטח (מ"ר)</div><div>DC</div><div>AC</div><div>אנרגיה</div><div>עלות</div><div>הכנסה/שנה</div><div>שינוי</div><div></div>';sumRow.classList.remove('no-finance')}else{th.classList.add('no-finance');th.innerHTML='<div>#</div><div>שטח (מ"ר)</div><div>DC</div><div>AC</div><div>אנרגיה</div><div>שינוי</div><div></div>';sumRow.classList.add('no-finance')}
+  if(!entries.length){body.innerHTML='<div class="empty-state"><div class="empty-icon">📊</div><p>הכנס גודל שטח והוסף חישוב</p></div>';sumRow.classList.add('hidden');clearBtn.classList.add('hidden');vizSection.classList.add('hidden');finSec.classList.add('hidden');return}
+  clearBtn.classList.remove('hidden');vizSection.classList.remove('hidden');body.innerHTML='';const mx=Math.max(...entries.map(e=>e.area)),ta=entries.reduce((s,e)=>s+e.area,0);let sA=0,sD=0,sAC=0,sE=0,sC=0,sR=0;
+  entries.forEach((e,i)=>{sA+=e.area;sD+=e.dc;sAC+=e.ac;sE+=e.energy;const pct=(e.area/mx)*100,col=getColor(i);let rc=0,rr=0;if(sf){rc=(e.area/ta)*settings.projectCost;rr=calcRevenue(e);sC+=rc;sR+=rr}
+    let ch;if(i===0)ch='<span class="change-badge first">—</span>';else{const prev=entries[i-1].area,d=((e.area-prev)/prev)*100,sg=d>=0?'+':'';ch=`<span class="change-badge ${d>=0?'up':'down'}">${sg}${d.toFixed(0)}%</span>`}
+    const row=document.createElement('div');row.className='entry-row'+(sf?'':' no-finance');row.dataset.idx=i;row.onclick=ev=>{if(!ev.target.closest('.btn-delete'))highlightEntry(i)};
+    if(sf)row.innerHTML=`<div class="num">${i+1}</div><div class="area-cell"><div class="area-value">${fmt(e.area)}</div><div class="area-bar-track"><div class="area-bar-fill" style="width:${pct}%;background:${col.border}"></div></div></div><div class="val dc">${fmt(e.dc)}</div><div class="val ac">${fmt(e.ac)}</div><div class="val energy">${fmt(e.energy)}</div><div class="val cost-val">${fmtMoney(rc)}</div><div class="val rev-val">${fmtMoney(rr)}</div><div>${ch}</div><button class="btn-delete" onclick="removeEntry(${i})" title="מחק">✕</button>`;
+    else row.innerHTML=`<div class="num">${i+1}</div><div class="area-cell"><div class="area-value">${fmt(e.area)}</div><div class="area-bar-track"><div class="area-bar-fill" style="width:${pct}%;background:${col.border}"></div></div></div><div class="val dc">${fmt(e.dc)}</div><div class="val ac">${fmt(e.ac)}</div><div class="val energy">${fmt(e.energy)}</div><div>${ch}</div><button class="btn-delete" onclick="removeEntry(${i})" title="מחק">✕</button>`;
+    body.appendChild(row)});
+  if(sf)sumRow.innerHTML=`<div class="label-sum">סה"כ</div><div class="val">${fmt(sA)}</div><div class="val dc">${fmt(sD)}</div><div class="val ac">${fmt(sAC)}</div><div class="val energy">${fmt(sE)}</div><div class="val cost-val">${fmtMoney(sC)}</div><div class="val rev-val">${fmtMoney(sR)}</div><div></div><div></div>`;
+  else sumRow.innerHTML=`<div class="label-sum">סה"כ</div><div class="val">${fmt(sA)}</div><div class="val dc">${fmt(sD)}</div><div class="val ac">${fmt(sAC)}</div><div class="val energy">${fmt(sE)}</div><div></div><div></div>`;
+  sumRow.classList.remove('hidden');body.scrollTop=body.scrollHeight;if(sf&&entries.length){finSec.classList.remove('hidden');renderFinSummary(sR)}else finSec.classList.add('hidden');renderTreemap()}
+function renderFinSummary(rev){const cost=settings.projectCost,yrs=rev>0?cost/rev:Infinity,p25=(rev*25)-cost;document.getElementById('finCost').textContent=fmtMoneyFull(cost);document.getElementById('finRevenue').textContent=fmtMoneyFull(Math.round(rev));document.getElementById('finRevSub').textContent=`DC: ₪${settings.tariffDC}/kWp | AC: ₪${settings.tariffAC}/kW`;
+  if(yrs!==Infinity){const fy=Math.floor(yrs),fm=Math.round((yrs-fy)*12);document.getElementById('finYears').textContent=`${fy} שנים ${fm>0?fm+' חודשים':''}`}else document.getElementById('finYears').textContent='—';
+  document.getElementById('finProfit').textContent=fmtMoneyFull(Math.round(p25));const t25=rev*25,cp=t25>0?Math.min((cost/t25)*100,100):50;const fill=document.getElementById('breakevenFill'),marker=document.getElementById('breakevenMarker');fill.style.width=(t25>0?100:0)+'%';fill.classList.toggle('exceeded',p25>0);marker.style.right=(100-cp)+'%';
+  if(yrs!==Infinity&&yrs<=25){marker.dataset.label=`שנה ${Math.ceil(yrs)}`;document.getElementById('breakevenYearLabel').textContent=`נקודת איזון: שנה ${Math.ceil(yrs)}`}else{marker.dataset.label='';document.getElementById('breakevenYearLabel').textContent='לא מושג ב-25 שנה'}}
 
-function doLogin() {
-  const name = document.getElementById('loginName').value.trim();
-  const pass = document.getElementById('loginPass').value.trim();
-  const errEl = document.getElementById('loginError');
+function renderTreemap(){const c=document.getElementById('treemap'),l=document.getElementById('treemapLegend');c.innerHTML='';l.innerHTML='';if(!entries.length)return;const ta=entries.reduce((s,e)=>s+e.area,0),W=c.offsetWidth||700,H=Math.max(220,Math.min(420,entries.length*55));c.style.height=H+'px';const sorted=entries.map((e,i)=>({...e,idx:i})).sort((a,b)=>b.area-a.area);const rects=squarify(sorted.map(s=>s.area),W,H);
+  rects.forEach((r,ri)=>{const en=sorted[ri],col=getColor(en.idx),sm=r.w<80||r.h<65,tn=r.w<45||r.h<40;const box=document.createElement('div');box.className='treemap-box'+(tn?' tiny-box':sm?' small-box':'');box.dataset.idx=en.idx;box.onclick=()=>highlightFromBox(en.idx);box.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;background:${col.bg};color:${col.text};border:2px solid ${col.border};animation-delay:${ri*.06}s`;let dt=`DC:${fmt(en.dc)}|AC:${fmt(en.ac)}`;if(hasFinance())dt+=`|${fmtMoney(calcRevenue(en))}/שנה`;box.innerHTML=`<div class="box-num">#${en.idx+1}</div><div class="box-area">${fmt(en.area)}</div><div class="box-unit">מ"ר</div>${!sm&&!tn?`<div class="box-detail">${dt}</div>`:''}`;c.appendChild(box)});
+  entries.forEach((e,i)=>{const col=getColor(i),pct=((e.area/ta)*100).toFixed(1);const it=document.createElement('div');it.className='legend-item';it.innerHTML=`<div class="legend-swatch" style="background:${col.border}"></div><span>#${i+1}</span><span class="legend-val">${fmt(e.area)} מ"ר</span><span>(${pct}%)</span>`;l.appendChild(it)})}
+function squarify(areas,W,H){const total=areas.reduce((s,a)=>s+a,0),rects=[];let rem=[...areas],x=0,y=0,w=W,h=H,rt=total;while(rem.length){const hz=w>=h,side=hz?h:w;let row=[rem[0]],rowT=rem[0],best=worst(row,side,rt,hz?w:h);for(let i=1;i<rem.length;i++){const nr=[...row,rem[i]],nt=rowT+rem[i],nw=worst(nr,side,rt,hz?w:h);if(nw<=best){row=nr;rowT=nt;best=nw}else break}const rf=rowT/rt,rs=(hz?w:h)*rf;let off=0;row.forEach(a=>{const cs=side*(a/rowT);rects.push(hz?{x,y:y+off,w:rs,h:cs}:{x:x+off,y,w:cs,h:rs});off+=cs});if(hz){x+=rs;w-=rs}else{y+=rs;h-=rs}rem=rem.slice(row.length);rt-=rowT}return rects}
+function worst(row,side,ta,fs){const rT=row.reduce((s,a)=>s+a,0),rS=fs*(rT/ta);if(!rS)return Infinity;let w=0;row.forEach(a=>{const cs=(a/rT)*side,r=Math.max(rS/cs,cs/rS);if(r>w)w=r});return w}
+window.addEventListener('resize',()=>{if(entries.length)renderTreemap()});
 
-  if (!name || !pass) {
-    errEl.textContent = 'יש למלא את כל השדות';
-    errEl.classList.add('visible');
-    setTimeout(() => errEl.classList.remove('visible'), 500);
-    return;
-  }
+function openSummary(){if(!entries.length||!hasFinance())return;const ov=document.getElementById('summaryOverlay'),ct=document.getElementById('summaryContent');const ta=entries.reduce((s,e)=>s+e.area,0),tDC=entries.reduce((s,e)=>s+e.dc,0),tAC=entries.reduce((s,e)=>s+e.ac,0),tE=entries.reduce((s,e)=>s+e.energy,0),tRev=entries.reduce((s,e)=>s+calcRevenue(e),0),cost=settings.projectCost,yBE=tRev>0?cost/tRev:Infinity,p25=(tRev*25)-cost,fy=Math.floor(yBE),fm=Math.round((yBE-fy)*12),ps=yBE!==Infinity?`${fy} שנים ${fm>0?fm+' חודשים':''}`:'—',pn=currentProject?currentProject.name:'פרוייקט';
+  let h=`<div class="summary-kpis"><div class="summary-kpi kpi-dc"><div class="kpi-icon">⚡</div><div class="kpi-label">סה"כ DC</div><div class="kpi-value">${fmt(tDC)} kWp</div></div><div class="summary-kpi kpi-ac"><div class="kpi-icon">🔌</div><div class="kpi-label">סה"כ AC</div><div class="kpi-value">${fmt(tAC)} kW</div></div><div class="summary-kpi kpi-cost"><div class="kpi-icon">🏗️</div><div class="kpi-label">עלות הפרוייקט</div><div class="kpi-value">${fmtMoneyFull(cost)}</div></div><div class="summary-kpi kpi-rev"><div class="kpi-icon">💰</div><div class="kpi-label">הכנסה שנתית</div><div class="kpi-value">${fmtMoneyFull(Math.round(tRev))}</div></div><div class="summary-kpi kpi-payback"><div class="kpi-icon">⏱️</div><div class="kpi-label">החזר השקעה</div><div class="kpi-value">${ps}</div></div><div class="summary-kpi kpi-profit"><div class="kpi-icon">📈</div><div class="kpi-label">רווח נטו (25 שנה)</div><div class="kpi-value">${fmtMoneyFull(Math.round(p25))}</div></div></div>`;
+  h+=`<div class="summary-section-title">📊 פירוט שטחים</div><div class="summary-table-wrap"><table class="summary-table"><thead><tr><th>#</th><th>שטח (מ"ר)</th><th>DC</th><th>AC</th><th>אנרגיה</th><th>עלות</th><th>הכנסה/שנה</th><th>החזר</th></tr></thead><tbody>`;
+  let sA=0,sD=0,sAC2=0,sE=0,sC=0,sR=0;entries.forEach((e,i)=>{const rc=(e.area/ta)*cost,rr=calcRevenue(e),rp=rr>0?rc/rr:Infinity,rpY=Math.floor(rp),rpM=Math.round((rp-rpY)*12),rs=rp!==Infinity&&rp<=99?`${rpY}y ${rpM}m`:'—',bp=rp!==Infinity?Math.min((1/rp)*100,100):0;sA+=e.area;sD+=e.dc;sAC2+=e.ac;sE+=e.energy;sC+=rc;sR+=rr;h+=`<tr><td class="col-num">${i+1}</td><td class="col-area">${fmt(e.area)}</td><td class="col-dc">${fmt(e.dc)}</td><td class="col-ac">${fmt(e.ac)}</td><td class="col-energy">${fmt(e.energy)}</td><td class="col-cost">${fmtMoneyFull(Math.round(rc))}</td><td class="col-rev">${fmtMoneyFull(Math.round(rr))}</td><td class="col-payback"><div class="payback-mini"><span>${rs}</span><div class="payback-mini-bar"><div class="payback-mini-fill" style="width:${bp}%"></div></div></div></td></tr>`});
+  h+=`</tbody><tfoot><tr><td class="col-label">סה"כ</td><td class="col-area">${fmt(sA)}</td><td class="col-dc">${fmt(sD)}</td><td class="col-ac">${fmt(sAC2)}</td><td class="col-energy">${fmt(sE)}</td><td class="col-cost">${fmtMoneyFull(Math.round(sC))}</td><td class="col-rev">${fmtMoneyFull(Math.round(sR))}</td><td class="col-payback" style="color:#c084fc;font-weight:700">${ps}</td></tr></tfoot></table></div>`;
+  h+=`<div class="summary-section-title">📅 תחזית שנתית (25 שנה)</div><div class="summary-table-wrap"><table class="yearly-table"><thead><tr><th>שנה</th><th>הכנסה שנתית</th><th>הכנסה מצטברת</th><th>מאזן</th><th>סטטוס</th></tr></thead><tbody>`;
+  let bp2=false;for(let yr=1;yr<=25;yr++){const cr=tRev*yr,bal=cr-cost,ib=!bp2&&bal>=0;if(ib)bp2=true;h+=`<tr class="${ib?'yr-breakeven':''}"><td style="direction:rtl;text-align:center;font-weight:600">${yr}</td><td>${fmtMoneyFull(Math.round(tRev))}</td><td>${fmtMoneyFull(Math.round(cr))}</td><td class="${bal>=0?'yr-positive':'yr-negative'}">${fmtMoneyFull(Math.round(bal))}</td><td style="direction:rtl;text-align:center">${ib?'🎯 נקודת איזון!':bal>=0?'✅ רווח':'🔴 הפסד'}</td></tr>`}
+  h+=`</tbody></table></div><div class="summary-note">💡 ${pn} | DC: ₪${settings.tariffDC}/kWp | AC: ₪${settings.tariffAC}/kW | ${entries.length} שטחים, ${fmt(ta)} מ"ר</div>`;ct.innerHTML=h;ov.classList.add('open');document.body.style.overflow='hidden'}
+function closeSummary(){document.getElementById('summaryOverlay').classList.remove('open');document.body.style.overflow=''}function closeSummaryOutside(e){if(e.target===document.getElementById('summaryOverlay'))closeSummary()}document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSummary()});
 
-  if (name !== VALID_USER || pass !== VALID_PASS) {
-    errEl.textContent = 'שם משתמש או סיסמה שגויים';
-    errEl.classList.add('visible');
-    setTimeout(() => errEl.classList.remove('visible'), 500);
-    // Shake the card
-    const card = document.querySelector('.login-card');
-    card.style.animation = 'none';
-    card.offsetHeight; // reflow
-    card.style.animation = 'errorShake 0.4s ease-out';
-    return;
-  }
+function exportPDF(){const ta=entries.reduce((s,e)=>s+e.area,0),tDC=entries.reduce((s,e)=>s+e.dc,0),tAC=entries.reduce((s,e)=>s+e.ac,0),tE=entries.reduce((s,e)=>s+e.energy,0),tRev=entries.reduce((s,e)=>s+calcRevenue(e),0),cost=settings.projectCost,yrs=tRev>0?cost/tRev:Infinity,p25=(tRev*25)-cost,fy=Math.floor(yrs),fm2=Math.round((yrs-fy)*12),ps=yrs!==Infinity?`${fy} שנים ${fm2>0?fm2+' חודשים':''}`:'—',now=new Date(),ds=now.toLocaleDateString('he-IL',{year:'numeric',month:'long',day:'numeric'}),pn=currentProject?currentProject.name:'פרוייקט';
+  let h=`<div dir="rtl" style="font-family:'Rubik',sans-serif"><div class="print-header"><h1>☀️ ${pn} — סיכום סולארי</h1><p>תאריך: ${ds} | ${entries.length} שטחים | ${fmt(ta)} מ"ר</p></div><div class="print-kpis"><div class="print-kpi"><div class="pk-label">סה"כ DC</div><div class="pk-value">${fmt(tDC)} kWp</div></div><div class="print-kpi"><div class="pk-label">סה"כ AC</div><div class="pk-value">${fmt(tAC)} kW</div></div><div class="print-kpi"><div class="pk-label">עלות</div><div class="pk-value">${fmtMoneyFull(cost)}</div></div><div class="print-kpi"><div class="pk-label">הכנסה/שנה</div><div class="pk-value">${fmtMoneyFull(Math.round(tRev))}</div></div><div class="print-kpi"><div class="pk-label">החזר השקעה</div><div class="pk-value">${ps}</div></div><div class="print-kpi"><div class="pk-label">רווח 25 שנה</div><div class="pk-value">${fmtMoneyFull(Math.round(p25))}</div></div></div>`;
+  h+=`<div class="print-section-title">פירוט שטחים</div><table><thead><tr><th>#</th><th>שטח</th><th>DC</th><th>AC</th><th>אנרגיה</th><th>עלות</th><th>הכנסה/שנה</th><th>החזר</th></tr></thead><tbody>`;
+  let sA=0,sD=0,sAC2=0,sE=0,sC=0,sR=0;entries.forEach((e,i)=>{const rc=(e.area/ta)*cost,rr=calcRevenue(e),rp=rr>0?rc/rr:Infinity,rpY=Math.floor(rp),rpM=Math.round((rp-rpY)*12),rs=rp!==Infinity?`${rpY}y ${rpM}m`:'—';sA+=e.area;sD+=e.dc;sAC2+=e.ac;sE+=e.energy;sC+=rc;sR+=rr;h+=`<tr><td style="text-align:center">${i+1}</td><td>${fmt(e.area)}</td><td>${fmt(e.dc)}</td><td>${fmt(e.ac)}</td><td>${fmt(e.energy)}</td><td>${fmtMoneyFull(Math.round(rc))}</td><td>${fmtMoneyFull(Math.round(rr))}</td><td>${rs}</td></tr>`});
+  h+=`</tbody><tfoot><tr><td style="text-align:right;font-weight:700">סה"כ</td><td>${fmt(sA)}</td><td>${fmt(sD)}</td><td>${fmt(sAC2)}</td><td>${fmt(sE)}</td><td>${fmtMoneyFull(Math.round(sC))}</td><td>${fmtMoneyFull(Math.round(sR))}</td><td>${ps}</td></tr></tfoot></table>`;
+  h+=`<div class="print-section-title">תחזית 25 שנה</div><table><thead><tr><th>שנה</th><th>הכנסה</th><th>מצטבר</th><th>מאזן</th><th>סטטוס</th></tr></thead><tbody>`;
+  let bp3=false;for(let yr=1;yr<=25;yr++){const cr=tRev*yr,bal=cr-cost,ib=!bp3&&bal>=0;if(ib)bp3=true;h+=`<tr${ib?' style="font-weight:700"':''}><td style="text-align:center">${yr}</td><td>${fmtMoneyFull(Math.round(tRev))}</td><td>${fmtMoneyFull(Math.round(cr))}</td><td>${fmtMoneyFull(Math.round(bal))}</td><td style="text-align:center">${ib?'נק. איזון':bal>=0?'רווח':'הפסד'}</td></tr>`}
+  h+=`</tbody></table><div class="print-footer">${pn} | DC:₪${settings.tariffDC}/kWp AC:₪${settings.tariffAC}/kW | ${ds}</div></div>`;document.getElementById('printArea').innerHTML=h;setTimeout(()=>window.print(),100)}
 
-  // Success
-  const overlay = document.getElementById('loginOverlay');
-  overlay.classList.add('fade-out');
-
-  setTimeout(() => {
-    overlay.style.display = 'none';
-    document.getElementById('mainApp').classList.remove('hidden');
-    input.focus();
-
-    // Show welcome toast
-    const toast = document.getElementById('welcomeToast');
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 3000);
-  }, 500);
-}
-
-// Enter key on login fields
-document.getElementById('loginName').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') document.getElementById('loginPass').focus();
-});
-document.getElementById('loginPass').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') doLogin();
-});
-
-// Auto-focus login name
-document.getElementById('loginName').focus();
-const entries = [];
-const input = document.getElementById('areaInput');
-
-// ===== PRESETS =====
-const PRESETS = {
-  a: {
-    name: 'פרוייקט א',
-    areas: [
-      3487, 7680, 1572, 1440, 3000, 720, 720, 600, 1272, 859,
-      643, 607, 358, 1217, 588, 1934.4, 3410.4, 1440, 5040, 2760,
-      2107.2, 1543.2, 720, 384, 437, 247, 288, 463.2, 612, 204,
-      180, 648, 660, 528, 658, 960, 574, 936, 494
-    ]
-  }
-};
-
-function loadPreset(key) {
-  const preset = PRESETS[key];
-  if (!preset) return;
-
-  const btn = event.currentTarget;
-  btn.classList.add('loading');
-
-  // Clear existing
-  entries.length = 0;
-
-  // Animate loading entries one by one
-  let i = 0;
-  const interval = setInterval(() => {
-    if (i >= preset.areas.length) {
-      clearInterval(interval);
-      btn.classList.remove('loading');
-      btn.classList.add('loaded');
-      renderEntries();
-      // Scroll to treemap
-      setTimeout(() => {
-        document.getElementById('vizSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 300);
-      return;
-    }
-    entries.push(calculate(preset.areas[i]));
-    i++;
-    // Update count live
-    document.getElementById('entryCount').textContent = entries.length + ' רשומות';
-  }, 40);
-
-  // Show entries section immediately
-  document.getElementById('clearBtn').classList.remove('hidden');
-  document.getElementById('vizSection').classList.remove('hidden');
-}
-
-const COLORS = [
-  { bg: 'rgba(245,158,11,0.85)', text: '#0a0e1a', border: '#f59e0b' },
-  { bg: 'rgba(16,185,129,0.85)', text: '#0a0e1a', border: '#10b981' },
-  { bg: 'rgba(59,130,246,0.85)', text: '#fff',    border: '#3b82f6' },
-  { bg: 'rgba(168,85,247,0.85)', text: '#fff',    border: '#a855f7' },
-  { bg: 'rgba(236,72,153,0.85)', text: '#fff',    border: '#ec4899' },
-  { bg: 'rgba(20,184,166,0.85)', text: '#0a0e1a', border: '#14b8a6' },
-  { bg: 'rgba(249,115,22,0.85)', text: '#0a0e1a', border: '#f97316' },
-  { bg: 'rgba(99,102,241,0.85)', text: '#fff',    border: '#6366f1' },
-  { bg: 'rgba(234,179,8,0.85)',  text: '#0a0e1a', border: '#eab308' },
-  { bg: 'rgba(244,63,94,0.85)',  text: '#fff',    border: '#f43f5e' },
-  { bg: 'rgba(34,197,94,0.85)',  text: '#0a0e1a', border: '#22c55e' },
-  { bg: 'rgba(56,189,248,0.85)', text: '#0a0e1a', border: '#38bdf8' },
-];
-
-function getColor(i) { return COLORS[i % COLORS.length]; }
-
-function fmt(n) {
-  return n.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
-}
-
-function calculate(area) {
-  const dc = area / 8;
-  const ac = dc / 1.5;
-  const energy = dc * 4;
-  return { area, dc, ac, energy };
-}
-
-input.addEventListener('input', () => {
-  const val = parseFloat(input.value.replace(/,/g, ''));
-  const preview = document.getElementById('preview');
-  if (!isNaN(val) && val > 0) {
-    const r = calculate(val);
-    document.getElementById('prevDC').textContent = fmt(r.dc);
-    document.getElementById('prevAC').textContent = fmt(r.ac);
-    document.getElementById('prevEnergy').textContent = fmt(r.energy);
-    preview.classList.add('visible');
-  } else {
-    document.getElementById('prevDC').textContent = '—';
-    document.getElementById('prevAC').textContent = '—';
-    document.getElementById('prevEnergy').textContent = '—';
-    preview.classList.remove('visible');
-  }
-});
-
-input.addEventListener('keydown', (e) => { if (e.key === 'Enter') addEntry(); });
-
-function addEntry() {
-  const val = parseFloat(input.value.replace(/,/g, ''));
-  if (isNaN(val) || val <= 0) {
-    input.style.borderColor = 'var(--danger)';
-    input.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.15)';
-    setTimeout(() => { input.style.borderColor = ''; input.style.boxShadow = ''; }, 800);
-    return;
-  }
-  entries.push(calculate(val));
-  input.value = '';
-  document.getElementById('preview').classList.remove('visible');
-  ['prevDC','prevAC','prevEnergy'].forEach(id => document.getElementById(id).textContent = '—');
-  input.focus();
-  renderEntries();
-}
-
-function highlightEntry(idx) {
-  // Clear all highlights
-  document.querySelectorAll('.entry-row.highlighted').forEach(r => r.classList.remove('highlighted'));
-  document.querySelectorAll('.treemap-box.highlighted').forEach(b => b.classList.remove('highlighted'));
-
-  // Highlight row
-  const row = document.querySelector(`.entry-row[data-idx="${idx}"]`);
-  if (row) {
-    row.classList.add('highlighted');
-    row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  // Highlight corresponding treemap box
-  const box = document.querySelector(`.treemap-box[data-idx="${idx}"]`);
-  if (box) {
-    box.classList.add('highlighted');
-    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  // Auto-clear after 3 seconds
-  clearTimeout(window._hlTimeout);
-  window._hlTimeout = setTimeout(() => {
-    document.querySelectorAll('.entry-row.highlighted').forEach(r => r.classList.remove('highlighted'));
-    document.querySelectorAll('.treemap-box.highlighted').forEach(b => b.classList.remove('highlighted'));
-  }, 3000);
-}
-
-function highlightFromBox(idx) {
-  highlightEntry(idx);
-  // Scroll the entries body to show the row
-  const body = document.getElementById('entriesBody');
-  const row = document.querySelector(`.entry-row[data-idx="${idx}"]`);
-  if (row && body) {
-    const rowTop = row.offsetTop - body.offsetTop;
-    body.scrollTo({ top: rowTop - 40, behavior: 'smooth' });
-  }
-}
-
-function removeEntry(idx) { entries.splice(idx, 1); renderEntries(); }
-function clearAll() {
-  entries.length = 0;
-  document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('loaded'));
-  renderEntries();
-}
-
-function renderEntries() {
-  const body = document.getElementById('entriesBody');
-  const sumRow = document.getElementById('sumRow');
-  const clearBtn = document.getElementById('clearBtn');
-  const countEl = document.getElementById('entryCount');
-  const vizSection = document.getElementById('vizSection');
-
-  countEl.textContent = entries.length + ' רשומות';
-
-  if (entries.length === 0) {
-    body.innerHTML = '<div class="empty-state"><div class="empty-icon">📊</div><p>הכנס גודל שטח והוסף חישוב</p></div>';
-    sumRow.classList.add('hidden');
-    clearBtn.classList.add('hidden');
-    vizSection.classList.add('hidden');
-    return;
-  }
-
-  clearBtn.classList.remove('hidden');
-  vizSection.classList.remove('hidden');
-  body.innerHTML = '';
-
-  const maxArea = Math.max(...entries.map(e => e.area));
-  let sA = 0, sD = 0, sAC = 0, sE = 0;
-
-  entries.forEach((e, i) => {
-    sA += e.area; sD += e.dc; sAC += e.ac; sE += e.energy;
-    const pct = (e.area / maxArea) * 100;
-    const color = getColor(i);
-
-    let changeHtml;
-    if (i === 0) {
-      changeHtml = '<span class="change-badge first">—</span>';
-    } else {
-      const prev = entries[i - 1].area;
-      const diff = ((e.area - prev) / prev) * 100;
-      const sign = diff >= 0 ? '+' : '';
-      changeHtml = `<span class="change-badge ${diff >= 0 ? 'up' : 'down'}">${sign}${diff.toFixed(0)}%</span>`;
-    }
-
-    const row = document.createElement('div');
-    row.className = 'entry-row';
-    row.dataset.idx = i;
-    row.onclick = (ev) => { if (!ev.target.closest('.btn-delete')) highlightEntry(i); };
-    row.innerHTML = `
-      <div class="num">${i + 1}</div>
-      <div class="area-cell">
-        <div class="area-value">${fmt(e.area)}</div>
-        <div class="area-bar-track"><div class="area-bar-fill" style="width:${pct}%;background:${color.border}"></div></div>
-      </div>
-      <div class="val dc">${fmt(e.dc)}</div>
-      <div class="val ac">${fmt(e.ac)}</div>
-      <div class="val energy">${fmt(e.energy)}</div>
-      <div>${changeHtml}</div>
-      <button class="btn-delete" onclick="removeEntry(${i})" title="מחק">✕</button>
-    `;
-    body.appendChild(row);
-  });
-
-  document.getElementById('sumArea').textContent = fmt(sA);
-  document.getElementById('sumDC').textContent = fmt(sD);
-  document.getElementById('sumAC').textContent = fmt(sAC);
-  document.getElementById('sumEnergy').textContent = fmt(sE);
-  sumRow.classList.remove('hidden');
-  // Auto-scroll to latest entry
-  body.scrollTop = body.scrollHeight;
-  renderTreemap();
-}
-
-// ===== SQUARIFY TREEMAP =====
-function renderTreemap() {
-  const container = document.getElementById('treemap');
-  const legend = document.getElementById('treemapLegend');
-  container.innerHTML = ''; legend.innerHTML = '';
-  if (entries.length === 0) return;
-
-  const totalArea = entries.reduce((s, e) => s + e.area, 0);
-  const W = container.offsetWidth || 700;
-  const H = Math.max(220, Math.min(420, entries.length * 55));
-  container.style.height = H + 'px';
-
-  const sorted = entries.map((e, i) => ({ ...e, idx: i })).sort((a, b) => b.area - a.area);
-  const rects = squarify(sorted.map(s => s.area), W, H);
-
-  rects.forEach((rect, ri) => {
-    const entry = sorted[ri];
-    const color = getColor(entry.idx);
-    const isSmall = rect.w < 80 || rect.h < 65;
-    const isTiny = rect.w < 45 || rect.h < 40;
-
-    const box = document.createElement('div');
-    box.className = 'treemap-box' + (isTiny ? ' tiny-box' : isSmall ? ' small-box' : '');
-    box.dataset.idx = entry.idx;
-    box.onclick = () => highlightFromBox(entry.idx);
-    box.style.cssText = `
-      left:${rect.x}px; top:${rect.y}px;
-      width:${rect.w}px; height:${rect.h}px;
-      background:${color.bg}; color:${color.text};
-      border: 2px solid ${color.border};
-      animation-delay:${ri * 0.06}s;
-    `;
-    box.innerHTML = `
-      <div class="box-num">#${entry.idx + 1}</div>
-      <div class="box-area">${fmt(entry.area)}</div>
-      <div class="box-unit">מ"ר</div>
-      ${!isSmall && !isTiny ? `<div class="box-detail">DC: ${fmt(entry.dc)} | AC: ${fmt(entry.ac)}</div>` : ''}
-    `;
-    box.title = `#${entry.idx+1} — ${fmt(entry.area)} מ"ר\nDC: ${fmt(entry.dc)} | AC: ${fmt(entry.ac)}\nקיבולת אנרגיה: ${fmt(entry.energy)}`;
-    container.appendChild(box);
-  });
-
-  entries.forEach((e, i) => {
-    const color = getColor(i);
-    const pct = ((e.area / totalArea) * 100).toFixed(1);
-    const item = document.createElement('div');
-    item.className = 'legend-item';
-    item.innerHTML = `
-      <div class="legend-swatch" style="background:${color.border}"></div>
-      <span>#${i + 1}</span>
-      <span class="legend-val">${fmt(e.area)} מ"ר</span>
-      <span>(${pct}%)</span>
-    `;
-    legend.appendChild(item);
-  });
-}
-
-function squarify(areas, W, H) {
-  const total = areas.reduce((s, a) => s + a, 0);
-  const rects = [];
-  let rem = [...areas];
-  let x = 0, y = 0, w = W, h = H, remTotal = total;
-
-  while (rem.length > 0) {
-    const horiz = w >= h;
-    const side = horiz ? h : w;
-    let row = [rem[0]], rowT = rem[0];
-    let best = worst(row, side, remTotal, horiz ? w : h);
-
-    for (let i = 1; i < rem.length; i++) {
-      const nr = [...row, rem[i]], nt = rowT + rem[i];
-      const nw = worst(nr, side, remTotal, horiz ? w : h);
-      if (nw <= best) { row = nr; rowT = nt; best = nw; } else break;
-    }
-
-    const rowFrac = rowT / remTotal;
-    const rowSz = (horiz ? w : h) * rowFrac;
-    let off = 0;
-
-    row.forEach(a => {
-      const cs = side * (a / rowT);
-      rects.push(horiz
-        ? { x, y: y + off, w: rowSz, h: cs }
-        : { x: x + off, y, w: cs, h: rowSz }
-      );
-      off += cs;
-    });
-
-    if (horiz) { x += rowSz; w -= rowSz; } else { y += rowSz; h -= rowSz; }
-    rem = rem.slice(row.length);
-    remTotal -= rowT;
-  }
-  return rects;
-}
-
-function worst(row, side, totalArea, fullSide) {
-  const rT = row.reduce((s, a) => s + a, 0);
-  const rS = fullSide * (rT / totalArea);
-  if (rS === 0) return Infinity;
-  let w = 0;
-  row.forEach(a => {
-    const cs = (a / rT) * side;
-    const r = Math.max(rS / cs, cs / rS);
-    if (r > w) w = r;
-  });
-  return w;
-}
-
-window.addEventListener('resize', () => { if (entries.length > 0) renderTreemap(); });
-
-// ===== STARS CANVAS =====
-(function() {
-  const canvas = document.getElementById('starsCanvas');
-  const ctx = canvas.getContext('2d');
-  let stars = [];
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    initStars();
-  }
-
-  function initStars() {
-    stars = [];
-    const count = Math.floor((canvas.width * canvas.height) / 6000);
-    for (let i = 0; i < count; i++) {
-      stars.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.4 + 0.3,
-        baseAlpha: Math.random() * 0.6 + 0.2,
-        alpha: 0,
-        twinkleSpeed: Math.random() * 0.015 + 0.005,
-        twinkleOffset: Math.random() * Math.PI * 2,
-        color: Math.random() > 0.85
-          ? `rgba(245,200,80,`
-          : Math.random() > 0.7
-            ? `rgba(180,200,255,`
-            : `rgba(255,255,255,`
-      });
-    }
-  }
-
-  let t = 0;
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    t += 0.016;
-
-    stars.forEach(s => {
-      s.alpha = s.baseAlpha * (0.5 + 0.5 * Math.sin(t * s.twinkleSpeed * 60 + s.twinkleOffset));
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = s.color + s.alpha.toFixed(3) + ')';
-      ctx.fill();
-
-      // Glow for brighter stars
-      if (s.r > 1.2 && s.alpha > 0.4) {
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r * 3, 0, Math.PI * 2);
-        ctx.fillStyle = s.color + (s.alpha * 0.15).toFixed(3) + ')';
-        ctx.fill();
-      }
-    });
-
-    requestAnimationFrame(draw);
-  }
-
-  window.addEventListener('resize', resize);
-  resize();
-  draw();
-})();
+(function(){const cv=document.getElementById('starsCanvas'),ctx=cv.getContext('2d');let stars=[];function resize(){cv.width=window.innerWidth;cv.height=window.innerHeight;stars=[];const n=Math.floor((cv.width*cv.height)/6000);for(let i=0;i<n;i++)stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.3,ba:Math.random()*.6+.2,a:0,ts:Math.random()*.015+.005,to:Math.random()*Math.PI*2,c:Math.random()>.85?'rgba(245,200,80,':Math.random()>.7?'rgba(180,200,255,':'rgba(255,255,255,'})}let t=0;function draw(){ctx.clearRect(0,0,cv.width,cv.height);t+=.016;stars.forEach(s=>{s.a=s.ba*(.5+.5*Math.sin(t*s.ts*60+s.to));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=s.c+s.a.toFixed(3)+')';ctx.fill();if(s.r>1.2&&s.a>.4){ctx.beginPath();ctx.arc(s.x,s.y,s.r*3,0,Math.PI*2);ctx.fillStyle=s.c+(s.a*.15).toFixed(3)+')';ctx.fill()}});requestAnimationFrame(draw)}window.addEventListener('resize',resize);resize();draw()})();
 </script>
 </body>
 </html>
